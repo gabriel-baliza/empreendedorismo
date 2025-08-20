@@ -1,0 +1,3606 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guia do Romeiro - Bom Jesus da Lapa</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #1e40af 0%, #7c3aed 50%, #dc2626 100%); }
+        .card-hover { transition: all 0.3s ease; }
+        .card-hover:hover { transform: translateY(-4px); box-shadow: 0 15px 35px rgba(0,0,0,0.1); }
+        .star-rating { color: #fbbf24; }
+        .sponsored-badge { background: linear-gradient(45deg, #ffd700, #ffed4e); }
+        .modal-backdrop { backdrop-filter: blur(4px); }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-40">
+        <div class="container mx-auto px-6">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center space-x-3">
+                    <div class="w-12 h-12 bg-gray-200 rounded-full flex items-center justify-center overflow-hidden" data-logo="site">
+                        <span class="text-xs text-gray-500">LOGO</span>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-gray-800">Guia do Romeiro</h1>
+                        <p class="text-sm text-gray-600">Bom Jesus da Lapa - BA</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4" id="navButtons">
+                    <button onclick="showLogin()" class="text-blue-600 hover:text-blue-800 font-medium">Entrar</button>
+                    <button onclick="showRegister('romeiro')" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">Sou Romeiro</button>
+                    <button onclick="showBusinessRegister()" class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition-colors">Sou Comerciante</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="relative text-white overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-r from-blue-900 via-purple-800 to-red-800 opacity-90"></div>
+        <div class="absolute inset-0" id="coverImageContainer">
+            <!-- capa -->
+            <div class="w-full h-full bg-gray-300 flex items-center justify-center">
+                <span class="text-gray-600 text-lg">IMAGEM DE CAPA</span>
+            </div>
+        </div>
+        <div class="relative container mx-auto px-6 py-16">
+            <div class="text-center">
+                <div class="flex items-center justify-center space-x-3 mb-4">
+                    <h1 class="text-5xl font-bold drop-shadow-lg">Bem-vindos Romeiros!</h1>
+                    <div class="w-16 h-16 bg-white bg-opacity-20 rounded-full flex items-center justify-center backdrop-blur-sm overflow-hidden" data-logo="site">
+                        <span class="text-xs text-white">LOGO</span>
+                    </div>
+                </div>
+                <div class="flex justify-center items-center space-x-4 flex-wrap mb-8">
+                    <span class="bg-white bg-opacity-20 px-4 py-2 rounded-full text-sm mb-2 backdrop-blur-sm">Avaliados pelos romeiros</span>
+                    <span class="bg-white bg-opacity-20 px-4 py-2 rounded-full text-sm mb-2 backdrop-blur-sm">Recomendados</span>
+                    <span class="bg-white bg-opacity-20 px-4 py-2 rounded-full text-sm mb-2 backdrop-blur-sm">Próximos ao Santuário</span>
+                </div>
+                <p class="text-xl opacity-90 drop-shadow-md text-center">Descubra os melhores estabelecimentos de Bom Jesus da Lapa</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Search and Filter Section -->
+    <section class="bg-white shadow-sm border-b">
+        <div class="container mx-auto px-6 py-6">
+            <!-- Search Bar -->
+            <div class="mb-6">
+                <div class="relative max-w-md mx-auto">
+                    <input type="text" id="searchInput" placeholder="Buscar estabelecimentos..." 
+                           class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                           onkeyup="searchEstablishments()">
+                    <span class="absolute left-3 top-3 text-gray-400">🔍</span>
+                </div>
+            </div>
+            
+            <!-- Category Filters -->
+            <div class="flex flex-wrap justify-center gap-3">
+                <button onclick="filterCategory('all')" class="category-btn bg-blue-600 text-white px-6 py-2 rounded-full hover:bg-blue-700 transition-colors text-sm">
+                    Todos
+                </button>
+                <button onclick="filterCategory('restaurante')" class="category-btn bg-gray-200 text-gray-700 px-6 py-2 rounded-full hover:bg-gray-300 transition-colors text-sm">
+                    Restaurantes
+                </button>
+                <button onclick="filterCategory('bar')" class="category-btn bg-gray-200 text-gray-700 px-6 py-2 rounded-full hover:bg-gray-300 transition-colors text-sm">
+                    Bares
+                </button>
+                <button onclick="filterCategory('sorveteria')" class="category-btn bg-gray-200 text-gray-700 px-6 py-2 rounded-full hover:bg-gray-300 transition-colors text-sm">
+                    Sorveterias
+                </button>
+                <button onclick="filterCategory('farmacia')" class="category-btn bg-gray-200 text-gray-700 px-6 py-2 rounded-full hover:bg-gray-300 transition-colors text-sm">
+                    Farmácias
+                </button>
+                <button onclick="filterCategory('hospedagem')" class="category-btn bg-gray-200 text-gray-700 px-6 py-2 rounded-full hover:bg-gray-300 transition-colors text-sm">
+                    Hospedagem
+                </button>
+                <button onclick="filterCategory('loja')" class="category-btn bg-gray-200 text-gray-700 px-6 py-2 rounded-full hover:bg-gray-300 transition-colors text-sm">
+                    Lojas
+                </button>
+                <button onclick="filterCategory('camelo')" class="category-btn bg-gray-200 text-gray-700 px-6 py-2 rounded-full hover:bg-gray-300 transition-colors text-sm">
+                    Camelôs
+                </button>
+                <button onclick="filterCategory('transporte')" class="category-btn bg-gray-200 text-gray-700 px-6 py-2 rounded-full hover:bg-gray-300 transition-colors text-sm">
+                    Transportes
+                </button>
+                <button onclick="filterCategory('turismo')" class="category-btn bg-gray-200 text-gray-700 px-6 py-2 rounded-full hover:bg-gray-300 transition-colors text-sm">
+                    Pontos Turísticos
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sponsored Section -->
+    <section class="container mx-auto px-6 py-8">
+        <h2 class="text-2xl font-bold text-center mb-6 text-gray-800">Estabelecimentos em Destaque</h2>
+        <div id="sponsored-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+            <!-- Sponsored establishments will be loaded here -->
+        </div>
+    </section>
+
+    <!-- Transport Ads Section -->
+    <section id="transportAdsSection" class="container mx-auto px-6 py-8 hidden">
+        <h2 class="text-2xl font-bold text-center mb-6 text-gray-800">Transportes em Destaque</h2>
+        <div class="relative bg-white rounded-xl shadow-lg overflow-hidden max-w-4xl mx-auto">
+            <div id="transportAdsContainer" class="flex transition-transform duration-500 ease-in-out">
+                <!-- Transport ads will be loaded here -->
+            </div>
+            
+            <!-- Navigation arrows -->
+            <button id="prevTransportAd" class="absolute left-4 top-1/2 transform -translate-y-1/2 bg-black bg-opacity-50 text-white rounded-full w-10 h-10 flex items-center justify-center hover:bg-opacity-70 transition-opacity">
+                ‹
+            </button>
+            <button id="nextTransportAd" class="absolute right-4 top-1/2 transform -translate-y-1/2 bg-black bg-opacity-50 text-white rounded-full w-10 h-10 flex items-center justify-center hover:bg-opacity-70 transition-opacity">
+                ›
+            </button>
+            
+            <!-- Dots indicator -->
+            <div id="transportAdsDots" class="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2">
+                <!-- Dots will be generated here -->
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- Main Establishments Grid -->
+    <main class="container mx-auto px-6 pb-12">
+        <h2 class="text-2xl font-bold text-center mb-8 text-gray-800">Todos os Estabelecimentos</h2>
+        <div id="establishments-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Establishments will be loaded here -->
+        </div>
+    </main>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="fixed inset-0 bg-black bg-opacity-50 modal-backdrop hidden items-center justify-center z-50">
+        <div class="bg-white rounded-xl p-8 max-w-md mx-4 relative">
+            <button onclick="closeModal('loginModal')" class="absolute top-4 right-4 text-gray-500 hover:text-gray-700 text-2xl">×</button>
+            <h2 class="text-2xl font-bold mb-6 text-center">Entrar</h2>
+            <form onsubmit="handleLogin(event)">
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-medium mb-2">Email</label>
+                    <input type="email" id="loginEmail" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div class="mb-6">
+                    <label class="block text-gray-700 text-sm font-medium mb-2">Senha</label>
+                    <input type="password" id="loginPassword" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                </div>
+                <button type="submit" class="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 transition-colors">
+                    Entrar
+                </button>
+            </form>
+        </div>
+    </div>
+
+
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="fixed inset-0 bg-black bg-opacity-50 modal-backdrop hidden items-center justify-center z-50">
+        <div class="bg-white rounded-xl p-8 max-w-md mx-4 relative">
+            <button onclick="closeModal('registerModal')" class="absolute top-4 right-4 text-gray-500 hover:text-gray-700 text-2xl">×</button>
+            <h2 class="text-2xl font-bold mb-6 text-center">Cadastrar Romeiro</h2>
+            <form onsubmit="handleRegister(event)">
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-medium mb-2">Nome Completo</label>
+                    <input type="text" id="registerName" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" placeholder="Digite seu nome completo">
+                </div>
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-medium mb-2">Email</label>
+                    <input type="email" id="registerEmail" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" placeholder="seu@email.com">
+                </div>
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-medium mb-2">Senha</label>
+                    <input type="password" id="registerPassword" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" placeholder="Mínimo 6 caracteres" minlength="6">
+                </div>
+                <div class="mb-6">
+                    <label class="block text-gray-700 text-sm font-medium mb-2">Confirmar Senha</label>
+                    <input type="password" id="registerPasswordConfirm" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" placeholder="Digite a senha novamente" minlength="6">
+                </div>
+                <button type="submit" class="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 transition-colors">
+                    Criar Conta
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Business Registration Modal -->
+    <div id="businessRegisterModal" class="fixed inset-0 bg-black bg-opacity-50 modal-backdrop hidden items-center justify-center z-50">
+        <div class="bg-white rounded-xl p-8 max-w-2xl mx-4 relative max-h-96 overflow-y-auto">
+            <button onclick="closeModal('businessRegisterModal')" class="absolute top-4 right-4 text-gray-500 hover:text-gray-700 text-2xl">×</button>
+            <h2 class="text-2xl font-bold mb-6 text-center">Cadastrar Estabelecimento</h2>
+            <form onsubmit="handleBusinessRegister(event)">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="mb-4">
+                        <label class="block text-gray-700 text-sm font-medium mb-2">Nome do Proprietário *</label>
+                        <input type="text" id="businessOwnerName" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-gray-700 text-sm font-medium mb-2">Email *</label>
+                        <input type="email" id="businessEmail" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-gray-700 text-sm font-medium mb-2">Senha *</label>
+                        <input type="password" id="businessPassword" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" minlength="6">
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-gray-700 text-sm font-medium mb-2">Confirmar Senha *</label>
+                        <input type="password" id="businessPasswordConfirm" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" minlength="6">
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-gray-700 text-sm font-medium mb-2">Nome do Estabelecimento *</label>
+                        <input type="text" id="businessName" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-gray-700 text-sm font-medium mb-2">Categoria *</label>
+                        <select id="businessCategory" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                            <option value="">Selecione uma categoria</option>
+                            <option value="restaurante">Restaurante</option>
+                            <option value="bar">Bar</option>
+                            <option value="sorveteria">Sorveteria</option>
+                            <option value="farmacia">Farmácia</option>
+                            <option value="hospedagem">Hospedagem</option>
+                            <option value="loja">Loja</option>
+                            <option value="camelo">Camelô</option>
+                            <option value="transporte">Transporte</option>
+                        </select>
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-gray-700 text-sm font-medium mb-2">Telefone *</label>
+                        <input type="tel" id="businessPhone" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" placeholder="(77) 99999-9999">
+                    </div>
+                    <div class="mb-4 md:col-span-2">
+                        <label class="block text-gray-700 text-sm font-medium mb-2">Endereço Completo *</label>
+                        <input type="text" id="businessAddress" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" placeholder="Rua, número, bairro">
+                    </div>
+                    <div class="mb-4 md:col-span-2">
+                        <label class="block text-gray-700 text-sm font-medium mb-2">Descrição do Estabelecimento *</label>
+                        <textarea id="businessDescription" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" rows="3" placeholder="Descreva seu estabelecimento..."></textarea>
+                    </div>
+                    <div class="mb-4 md:col-span-2">
+                        <label class="block text-gray-700 text-sm font-medium mb-2">Foto de Perfil (opcional)</label>
+                        <input type="file" id="businessPhoto" accept="image/*" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                        <p class="text-xs text-gray-500 mt-1">Formatos aceitos: JPG, PNG, GIF (máx. 5MB)</p>
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-gray-700 text-sm font-medium mb-2">Dias de Funcionamento</label>
+                        <div class="grid grid-cols-2 gap-2">
+                            <label class="flex items-center">
+                                <input type="checkbox" id="seg" class="mr-2" checked> Segunda
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" id="ter" class="mr-2" checked> Terça
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" id="qua" class="mr-2" checked> Quarta
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" id="qui" class="mr-2" checked> Quinta
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" id="sex" class="mr-2" checked> Sexta
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" id="sab" class="mr-2" checked> Sábado
+                            </label>
+                            <label class="flex items-center md:col-span-2">
+                                <input type="checkbox" id="dom" class="mr-2" checked> Domingo
+                            </label>
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-gray-700 text-sm font-medium mb-2">Horário de Funcionamento</label>
+                        <div class="flex space-x-2">
+                            <input type="time" id="businessOpenTime" value="08:00" class="flex-1 px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                            <span class="flex items-center">às</span>
+                            <input type="time" id="businessCloseTime" value="18:00" class="flex-1 px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                        </div>
+                    </div>
+                </div>
+                <button type="submit" class="w-full bg-green-600 text-white py-3 rounded-lg hover:bg-green-700 transition-colors mt-4">
+                    Criar Perfil do Estabelecimento
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Establishment Details Modal -->
+    <div id="detailsModal" class="fixed inset-0 bg-black bg-opacity-50 modal-backdrop hidden items-center justify-center z-50">
+        <div class="bg-white rounded-xl p-8 max-w-2xl mx-4 relative max-h-96 overflow-y-auto">
+            <button onclick="closeModal('detailsModal')" class="absolute top-4 right-4 text-gray-500 hover:text-gray-700 text-2xl">×</button>
+            <div id="detailsContent">
+                <!-- Content will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Panel -->
+    <div id="adminPanel" class="fixed inset-0 bg-white z-50 hidden overflow-y-auto">
+        <div class="container mx-auto px-6 py-8">
+            <div class="flex justify-between items-center mb-8">
+                <h1 class="text-3xl font-bold">Painel Administrativo</h1>
+                <div class="flex space-x-3">
+                    <button onclick="showAdminProfile()" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">Meu Perfil</button>
+                    <button onclick="logout()" class="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700">Sair</button>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                <div class="bg-blue-100 p-6 rounded-lg">
+                    <h3 class="text-lg font-semibold text-blue-800">Total de Estabelecimentos</h3>
+                    <p class="text-3xl font-bold text-blue-600" id="totalEstablishments">0</p>
+                </div>
+                <div class="bg-green-100 p-6 rounded-lg">
+                    <h3 class="text-lg font-semibold text-green-800">Estabelecimentos Ativos</h3>
+                    <p class="text-3xl font-bold text-green-600" id="activeEstablishments">0</p>
+                </div>
+                <div class="bg-yellow-100 p-6 rounded-lg">
+                    <h3 class="text-lg font-semibold text-yellow-800">Patrocinados</h3>
+                    <p class="text-3xl font-bold text-yellow-600" id="sponsoredCount">0</p>
+                </div>
+                <div class="bg-purple-100 p-6 rounded-lg">
+                    <h3 class="text-lg font-semibold text-purple-800">Comentários</h3>
+                    <p class="text-3xl font-bold text-purple-600" id="totalComments">0</p>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-lg p-6 mb-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h2 class="text-xl font-bold">Gerenciar Estabelecimentos</h2>
+                    <div class="flex space-x-3">
+                        <button onclick="showAddTouristAttraction()" class="bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700">
+                            Adicionar Ponto Turístico
+                        </button>
+                        <button onclick="showEditSiteSettings()" class="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700">
+                            Gerenciar Visual
+                        </button>
+                        <button onclick="showEditFooter()" class="bg-orange-600 text-white px-4 py-2 rounded-lg hover:bg-orange-700">
+                            Editar Rodapé
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Search Bar -->
+                <div class="mb-6">
+                    <div class="relative max-w-md">
+                        <input type="text" id="adminSearchInput" placeholder="Buscar por nome, proprietário ou categoria..." 
+                               class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                               onkeyup="searchAdminEstablishments()">
+                        <span class="absolute left-3 top-3 text-gray-400">🔍</span>
+                    </div>
+                </div>
+                
+                <div id="adminEstablishmentsList">
+                    <!-- Admin establishments list will be populated here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Collaborator Panel -->
+    <div id="collaboratorPanel" class="fixed inset-0 bg-white z-50 hidden overflow-y-auto">
+        <div class="container mx-auto px-6 py-8">
+            <div class="flex justify-between items-center mb-8">
+                <h1 class="text-3xl font-bold">Meu Estabelecimento</h1>
+                <div class="flex space-x-3">
+                    <button onclick="showCollaboratorProfile()" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">Meu Perfil</button>
+                    <button onclick="logout()" class="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700">Sair</button>
+                </div>
+            </div>
+            
+            <div id="collaboratorContent">
+                <!-- Collaborator content will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Tourist Attraction Modal -->
+    <div id="touristAttractionModal" class="fixed inset-0 bg-black bg-opacity-50 modal-backdrop hidden items-center justify-center z-50">
+        <div class="bg-white rounded-xl p-8 max-w-2xl mx-4 relative max-h-96 overflow-y-auto">
+            <button onclick="closeModal('touristAttractionModal')" class="absolute top-4 right-4 text-gray-500 hover:text-gray-700 text-2xl">×</button>
+            <h2 class="text-2xl font-bold mb-6 text-center">🏛️ Adicionar Ponto Turístico</h2>
+            <form onsubmit="handleAddTouristAttraction(event)">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="mb-4 md:col-span-2">
+                        <label class="block text-gray-700 text-sm font-medium mb-2">Nome do Ponto Turístico</label>
+                        <input type="text" id="touristName" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div class="mb-4 md:col-span-2">
+                        <label class="block text-gray-700 text-sm font-medium mb-2">Descrição</label>
+                        <textarea id="touristDescription" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" rows="3" placeholder="Descreva o ponto turístico..."></textarea>
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-gray-700 text-sm font-medium mb-2">Endereço</label>
+                        <input type="text" id="touristAddress" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" placeholder="Localização do ponto turístico">
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-gray-700 text-sm font-medium mb-2">Telefone (opcional)</label>
+                        <input type="tel" id="touristPhone" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" placeholder="(77) 99999-9999">
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-gray-700 text-sm font-medium mb-2">Horário de Funcionamento</label>
+                        <input type="text" id="touristHours" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" placeholder="Ex: Seg-Dom: 8h-18h">
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-gray-700 text-sm font-medium mb-2">Ícone</label>
+                        <select id="touristIcon" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                            <option value="🏛️">🏛️ Monumento</option>
+                            <option value="⛪">⛪ Igreja/Santuário</option>
+                            <option value="🏞️">🏞️ Paisagem Natural</option>
+                            <option value="🏛️">🏛️ Museu</option>
+                            <option value="🌊">🌊 Rio/Lago</option>
+                            <option value="🏔️">🏔️ Montanha/Serra</option>
+                            <option value="🎭">🎭 Centro Cultural</option>
+                        </select>
+                    </div>
+                    <div class="mb-4 md:col-span-2">
+                        <label class="block text-gray-700 text-sm font-medium mb-2">Fotos do Ponto Turístico</label>
+                        <input type="file" id="touristPhotos" accept="image/*" multiple class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" onchange="previewTouristPhotos('touristPhotos', 'touristPhotoPreview')">
+                        <p class="text-xs text-gray-500 mt-1">Selecione múltiplas fotos (máx. 5MB cada)</p>
+                        <div id="touristPhotoPreview" class="mt-2 grid grid-cols-3 gap-2"></div>
+                    </div>
+                </div>
+                <button type="submit" class="w-full bg-purple-600 text-white py-3 rounded-lg hover:bg-purple-700 transition-colors mt-4">
+                    Adicionar Ponto Turístico
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- User Profile Modal -->
+    <div id="userProfileModal" class="fixed inset-0 bg-black bg-opacity-50 modal-backdrop hidden items-center justify-center z-50">
+        <div class="bg-white rounded-xl p-8 max-w-2xl mx-4 relative max-h-96 overflow-y-auto">
+            <button onclick="closeModal('userProfileModal')" class="absolute top-4 right-4 text-gray-500 hover:text-gray-700 text-2xl">×</button>
+            <div id="userProfileContent">
+                <!-- Content will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Change Password Modal -->
+    <div id="changePasswordModal" class="fixed inset-0 bg-black bg-opacity-50 modal-backdrop hidden items-center justify-center z-50">
+        <div class="bg-white rounded-xl p-8 max-w-md mx-4 relative">
+            <button onclick="closeModal('changePasswordModal')" class="absolute top-4 right-4 text-gray-500 hover:text-gray-700 text-2xl">×</button>
+            <h2 class="text-2xl font-bold mb-6 text-center">🔒 Alterar Senha</h2>
+            <form onsubmit="handleChangePassword(event)">
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-medium mb-2">Senha Atual</label>
+                    <input type="password" id="currentPassword" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-medium mb-2">Nova Senha</label>
+                    <input type="password" id="newPassword" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" minlength="6">
+                </div>
+                <div class="mb-6">
+                    <label class="block text-gray-700 text-sm font-medium mb-2">Confirmar Nova Senha</label>
+                    <input type="password" id="confirmPassword" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" minlength="6">
+                </div>
+                <button type="submit" class="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 transition-colors">
+                    Alterar Senha
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Site Settings Modal -->
+    <div id="editSiteSettingsModal" class="fixed inset-0 bg-black bg-opacity-50 modal-backdrop hidden items-center justify-center z-50">
+        <div class="bg-white rounded-xl p-8 max-w-2xl mx-4 relative max-h-96 overflow-y-auto">
+            <button onclick="closeModal('editSiteSettingsModal')" class="absolute top-4 right-4 text-gray-500 hover:text-gray-700 text-2xl">×</button>
+            <h2 class="text-2xl font-bold mb-6 text-center">🎨 Gerenciar Visual do Site</h2>
+            
+            <div class="space-y-6">
+                <!-- Logo do Site -->
+                <div class="border border-gray-200 rounded-lg p-4">
+                    <h3 class="font-semibold mb-3">Logo do Site</h3>
+                    <div class="flex items-center space-x-4 mb-4">
+                        <div class="w-16 h-16 bg-gray-200 rounded-full flex items-center justify-center overflow-hidden" id="siteLogoPreview">
+                            <span class="text-xs text-gray-500">LOGO</span>
+                        </div>
+                        <div class="flex-1">
+                            <input type="file" id="siteLogoInput" accept="image/*" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" onchange="previewSiteLogo()">
+                            <p class="text-xs text-gray-500 mt-1">Recomendado: 200x200px (máx. 2MB)</p>
+                        </div>
+                    </div>
+                    <button onclick="saveSiteLogo()" class="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700">
+                        💾 Salvar Logo
+                    </button>
+                </div>
+                
+                <!-- Imagem de Capa -->
+                <div class="border border-gray-200 rounded-lg p-4">
+                    <h3 class="font-semibold mb-3">Imagem de Capa da Tela Inicial</h3>
+                    <div class="flex items-center space-x-4 mb-4">
+                        <div class="w-24 h-16 bg-gray-200 rounded-lg flex items-center justify-center" id="coverImagePreview">
+                            <span class="text-xs text-gray-500">CAPA</span>
+                        </div>
+                        <div class="flex-1">
+                            <input type="file" id="coverImageInput" accept="image/*" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" onchange="previewCoverImage()">
+                            <p class="text-xs text-gray-500 mt-1">Recomendado: 1920x600px (máx. 5MB)</p>
+                        </div>
+                    </div>
+                    <button onclick="saveCoverImage()" class="w-full bg-purple-600 text-white py-2 rounded-lg hover:bg-purple-700">
+                        🖼️ Salvar Imagem de Capa
+                    </button>
+                </div>
+            </div>
+            
+            <div class="mt-6 p-4 bg-gray-50 rounded-lg">
+                <h4 class="font-semibold mb-2">📍 Onde aparecem:</h4>
+                <ul class="text-sm text-gray-600 space-y-1">
+                    <li>• <strong>Logo:</strong> Navegação, cabeçalho, rodapé e títulos</li>
+                    <li>• <strong>Imagem de Capa:</strong> Fundo da tela inicial principal</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Footer Modal -->
+    <div id="editFooterModal" class="fixed inset-0 bg-black bg-opacity-50 modal-backdrop hidden items-center justify-center z-50">
+        <div class="bg-white rounded-xl p-8 max-w-md mx-4 relative">
+            <button onclick="closeModal('editFooterModal')" class="absolute top-4 right-4 text-gray-500 hover:text-gray-700 text-2xl">×</button>
+            <h2 class="text-2xl font-bold mb-6 text-center">Editar Rodapé</h2>
+            <form onsubmit="handleEditFooter(event)">
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-medium mb-2">Email de Contato</label>
+                    <input type="email" id="editFooterEmailInput" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-medium mb-2">Telefone</label>
+                    <input type="text" id="editFooterPhoneInput" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" placeholder="(77) 99999-9999">
+                </div>
+                <div class="mb-6">
+                    <label class="block text-gray-700 text-sm font-medium mb-2">Endereço</label>
+                    <input type="text" id="editFooterAddressInput" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                </div>
+                <button type="submit" class="w-full bg-orange-600 text-white py-3 rounded-lg hover:bg-orange-700 transition-colors">
+                    Salvar Alterações
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Tourist Attraction Modal -->
+    <div id="editTouristModal" class="fixed inset-0 bg-black bg-opacity-50 modal-backdrop hidden items-center justify-center z-50">
+        <div class="bg-white rounded-xl p-8 max-w-2xl mx-4 relative max-h-96 overflow-y-auto">
+            <button onclick="closeModal('editTouristModal')" class="absolute top-4 right-4 text-gray-500 hover:text-gray-700 text-2xl">×</button>
+            <h2 class="text-2xl font-bold mb-6 text-center">✏️ Editar Ponto Turístico</h2>
+            <form onsubmit="handleEditTouristAttraction(event)">
+                <input type="hidden" id="editTouristId">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="mb-4 md:col-span-2">
+                        <label class="block text-gray-700 text-sm font-medium mb-2">Nome do Ponto Turístico</label>
+                        <input type="text" id="editTouristName" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div class="mb-4 md:col-span-2">
+                        <label class="block text-gray-700 text-sm font-medium mb-2">Descrição</label>
+                        <textarea id="editTouristDescription" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" rows="3"></textarea>
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-gray-700 text-sm font-medium mb-2">Endereço</label>
+                        <input type="text" id="editTouristAddress" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-gray-700 text-sm font-medium mb-2">Telefone (opcional)</label>
+                        <input type="tel" id="editTouristPhone" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-gray-700 text-sm font-medium mb-2">Horário de Funcionamento</label>
+                        <input type="text" id="editTouristHours" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-gray-700 text-sm font-medium mb-2">Ícone</label>
+                        <select id="editTouristIcon" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                            <option value="🏛️">🏛️ Monumento</option>
+                            <option value="⛪">⛪ Igreja/Santuário</option>
+                            <option value="🏞️">🏞️ Paisagem Natural</option>
+                            <option value="🏛️">🏛️ Museu</option>
+                            <option value="🌊">🌊 Rio/Lago</option>
+                            <option value="🏔️">🏔️ Montanha/Serra</option>
+                            <option value="🎭">🎭 Centro Cultural</option>
+                        </select>
+                    </div>
+                    <div class="mb-4 md:col-span-2">
+                        <label class="block text-gray-700 text-sm font-medium mb-2">Fotos Atuais</label>
+                        <div id="editTouristCurrentPhotos" class="grid grid-cols-3 gap-2 mb-3"></div>
+                        <label class="block text-gray-700 text-sm font-medium mb-2">Adicionar Novas Fotos</label>
+                        <input type="file" id="editTouristPhotos" accept="image/*" multiple class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" onchange="previewTouristPhotos('editTouristPhotos', 'editTouristPhotoPreview')">
+                        <p class="text-xs text-gray-500 mt-1">Selecione múltiplas fotos (máx. 5MB cada)</p>
+                        <div id="editTouristPhotoPreview" class="mt-2 grid grid-cols-3 gap-2"></div>
+                    </div>
+                </div>
+                <button type="submit" class="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 transition-colors mt-4">
+                    💾 Salvar Alterações
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div id="confirmationModal" class="fixed inset-0 bg-black bg-opacity-50 modal-backdrop hidden items-center justify-center z-50">
+        <div class="bg-white rounded-xl p-8 max-w-md mx-4 relative">
+            <div class="text-center">
+                <div class="text-6xl mb-4" id="confirmationIcon">✅</div>
+                <h2 class="text-2xl font-bold mb-4" id="confirmationTitle">Sucesso!</h2>
+                <p class="text-gray-600 mb-6" id="confirmationMessage">Operação realizada com sucesso!</p>
+                <button onclick="closeModal('confirmationModal')" class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700">
+                    OK
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12 mt-16">
+        <div class="container mx-auto px-6 text-center">
+            <div class="flex items-center justify-center space-x-3 mb-4">
+                <div class="w-8 h-8 bg-white bg-opacity-20 rounded-full flex items-center justify-center overflow-hidden" data-logo="site">
+                    <span class="text-xs text-white">L</span>
+                </div>
+                <h3 class="text-2xl font-semibold">Guia do Romeiro</h3>
+            </div>
+            <p class="text-gray-400 mb-6">Conectando romeiros aos melhores estabelecimentos de Bom Jesus da Lapa</p>
+            <div class="flex justify-center space-x-6 mb-6 flex-wrap">
+                <span class="text-gray-400 mb-2" id="footerEmail">contato@guiadoromeiro.com.br</span>
+                <span class="text-gray-400 mb-2" id="footerPhone">
+                    <a href="https://wa.me/5577999999999" target="_blank" class="hover:text-gray-300 transition-colors">📱 (77) 9999-9999</a>
+                </span>
+                <span class="text-gray-400 mb-2" id="footerAddress">Bom Jesus da Lapa - BA</span>
+            </div>
+            <p class="text-gray-500 text-sm">© 2024 Guia do Romeiro. Desenvolvido para os romeiros.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Global state
+        let currentUser = null;
+        let establishments = [];
+        let comments = {};
+        let ratings = {};
+        let userEvaluations = {}; // Track daily evaluations per user
+        let siteSettings = {
+            logo: null, // Single logo for all locations
+            coverImage: null // Main screen cover image
+        };
+
+        // Sample data
+        const sampleEstablishments = [
+            {
+                id: 1,
+                name: 'Restaurante Bom Jesus',
+                category: 'restaurante',
+                description: 'Comida caseira mineira com pratos típicos da região.',
+                address: 'Rua do Santuário, 123',
+                locationLink: 'https://maps.google.com/?q=Rua+do+Santuário+123+Bom+Jesus+da+Lapa+BA',
+                phone: '(77) 3481-1234',
+                hours: 'Seg-Dom: 11h-22h',
+                owner: 'Maria Silva',
+                ownerId: 'owner1',
+                active: true,
+                sponsored: true,
+                highlightLevel: 'premium', // 'basic' or 'premium'
+                photos: ['🍽️'],
+                rating: 4.5,
+                totalRatings: 45
+            },
+            {
+                id: 2,
+                name: 'Bar do Romeiro',
+                category: 'bar',
+                description: 'Ambiente familiar com petiscos e bebidas geladas.',
+                address: 'Praça Central, 456',
+                locationLink: 'https://maps.google.com/?q=Praça+Central+456+Bom+Jesus+da+Lapa+BA',
+                phone: '(77) 3481-5678',
+                hours: 'Seg-Sab: 17h-24h',
+                owner: 'João Santos',
+                ownerId: 'owner2',
+                active: true,
+                sponsored: false,
+                highlightLevel: null,
+                photos: ['🍺'],
+                rating: 4.2,
+                totalRatings: 32
+            },
+            {
+                id: 3,
+                name: 'Sorveteria Gelato',
+                category: 'sorveteria',
+                description: 'Sorvetes artesanais com sabores regionais.',
+                address: 'Av. Beira Rio, 789',
+                locationLink: 'https://maps.google.com/?q=Av+Beira+Rio+789+Bom+Jesus+da+Lapa+BA',
+                phone: '(77) 3481-9012',
+                hours: 'Seg-Dom: 14h-22h',
+                owner: 'Ana Costa',
+                ownerId: 'owner3',
+                active: true,
+                sponsored: true,
+                highlightLevel: 'basic',
+                photos: ['🍦'],
+                rating: 4.8,
+                totalRatings: 67
+            },
+            {
+                id: 4,
+                name: 'Farmácia São Francisco',
+                category: 'farmacia',
+                description: 'Medicamentos e produtos de saúde 24 horas.',
+                address: 'Rua Principal, 321',
+                locationLink: 'https://maps.google.com/?q=Rua+Principal+321+Bom+Jesus+da+Lapa+BA',
+                phone: '(77) 3481-3456',
+                hours: '24 horas',
+                owner: 'Dr. Pedro Lima',
+                ownerId: 'owner4',
+                active: true,
+                sponsored: false,
+                highlightLevel: null,
+                photos: ['💊'],
+                rating: 4.6,
+                totalRatings: 28
+            },
+            {
+                id: 5,
+                name: 'Pousada Peregrino',
+                category: 'hospedagem',
+                description: 'Hospedagem confortável próxima ao Santuário.',
+                address: 'Rua dos Romeiros, 654',
+                locationLink: 'https://maps.google.com/?q=Rua+dos+Romeiros+654+Bom+Jesus+da+Lapa+BA',
+                phone: '(77) 3481-7890',
+                hours: '24 horas',
+                owner: 'Carlos Oliveira',
+                ownerId: 'owner5',
+                active: true,
+                sponsored: true,
+                highlightLevel: 'premium',
+                photos: ['🏨'],
+                rating: 4.4,
+                totalRatings: 89
+            },
+            {
+                id: 6,
+                name: 'Loja de Artigos Religiosos',
+                category: 'loja',
+                description: 'Terços, imagens e lembranças religiosas.',
+                address: 'Largo do Santuário, 987',
+                locationLink: 'https://maps.google.com/?q=Largo+do+Santuário+987+Bom+Jesus+da+Lapa+BA',
+                phone: '(77) 3481-2468',
+                hours: 'Seg-Dom: 8h-18h',
+                owner: 'Rosa Ferreira',
+                ownerId: 'owner6',
+                active: true,
+                sponsored: false,
+                highlightLevel: null,
+                photos: ['🛍️'],
+                rating: 4.3,
+                totalRatings: 54
+            },
+            {
+                id: 7,
+                name: 'Santuário do Bom Jesus',
+                category: 'turismo',
+                description: 'Principal ponto de peregrinação da cidade, com grutas sagradas e rica história religiosa.',
+                address: 'Centro Histórico, s/n',
+                locationLink: 'https://maps.google.com/?q=Santuário+Bom+Jesus+da+Lapa+BA',
+                phone: '(77) 3481-0000',
+                hours: 'Seg-Dom: 5h-20h',
+                owner: 'Administração',
+                ownerId: 'admin',
+                active: true,
+                sponsored: true,
+                highlightLevel: 'premium',
+                photos: ['⛪'],
+                rating: 4.9,
+                totalRatings: 156
+            },
+            {
+                id: 8,
+                name: 'Rio São Francisco',
+                category: 'turismo',
+                description: 'O majestoso Rio São Francisco oferece belas paisagens e passeios de barco.',
+                address: 'Orla da cidade',
+                locationLink: 'https://maps.google.com/?q=Rio+São+Francisco+Bom+Jesus+da+Lapa+BA',
+                phone: '',
+                hours: '24 horas',
+                owner: 'Administração',
+                ownerId: 'admin',
+                active: true,
+                sponsored: false,
+                highlightLevel: null,
+                photos: ['🏞️'],
+                rating: 4.7,
+                totalRatings: 89
+            },
+            {
+                id: 9,
+                name: 'Transporte Romeiro Express',
+                category: 'transporte',
+                description: 'Transporte seguro e confortável para romeiros. Van e micro-ônibus com ar condicionado.',
+                address: 'Terminal Rodoviário, s/n',
+                locationLink: 'https://maps.google.com/?q=Terminal+Rodoviário+Bom+Jesus+da+Lapa+BA',
+                phone: '(77) 99999-1234',
+                hours: '24 horas',
+                owner: 'Carlos Transporte',
+                ownerId: 'transport1',
+                active: true,
+                sponsored: true,
+                highlightLevel: 'basic',
+                photos: ['🚗'],
+                rating: 4.6,
+                totalRatings: 78
+            },
+            {
+                id: 10,
+                name: 'Táxi São Francisco',
+                category: 'transporte',
+                description: 'Serviço de táxi 24h para romeiros. Corridas para o aeroporto e pontos turísticos.',
+                address: 'Praça da Matriz, 100',
+                locationLink: 'https://maps.google.com/?q=Praça+da+Matriz+100+Bom+Jesus+da+Lapa+BA',
+                phone: '(77) 98888-5678',
+                hours: '24 horas',
+                owner: 'João Taxista',
+                ownerId: 'transport2',
+                active: true,
+                sponsored: true,
+                highlightLevel: 'premium',
+                photos: ['🚗'],
+                rating: 4.4,
+                totalRatings: 52
+            }
+        ];
+
+        // Initialize photo albums for establishments
+        function initPhotoAlbums() {
+            establishments.forEach(est => {
+                if (!est.photoAlbum) {
+                    est.photoAlbum = [];
+                }
+            });
+        }
+
+        // Initialize sample comments
+        const sampleComments = {
+            1: [
+                { 
+                    id: 1, 
+                    user: 'Romeiro José', 
+                    userId: 'jose@email.com',
+                    rating: 5, 
+                    comment: 'Comida excelente e atendimento muito bom!', 
+                    date: '15/01/2024',
+                    replies: [
+                        {
+                            id: 101,
+                            user: 'Maria Silva',
+                            text: 'Muito obrigada pelo carinho! Ficamos felizes em recebê-lo.',
+                            date: '16/01/2024'
+                        }
+                    ]
+                },
+                { 
+                    id: 2, 
+                    user: 'Maria Aparecida', 
+                    userId: 'maria@email.com',
+                    rating: 4, 
+                    comment: 'Pratos saborosos, ambiente acolhedor.', 
+                    date: '10/01/2024',
+                    replies: []
+                }
+            ],
+            2: [
+                { 
+                    id: 3, 
+                    user: 'Antônio Silva', 
+                    userId: 'antonio@email.com',
+                    rating: 4, 
+                    comment: 'Bom lugar para relaxar após a romaria.', 
+                    date: '12/01/2024',
+                    replies: []
+                }
+            ],
+            3: [
+                { 
+                    id: 4, 
+                    user: 'Francisca Santos', 
+                    userId: 'francisca@email.com',
+                    rating: 5, 
+                    comment: 'Sorvetes deliciosos! Recomendo o de cajá.', 
+                    date: '14/01/2024',
+                    replies: []
+                },
+                { 
+                    id: 5, 
+                    user: 'Pedro Oliveira', 
+                    userId: 'pedro@email.com',
+                    rating: 5, 
+                    comment: 'Melhor sorveteria da cidade!', 
+                    date: '08/01/2024',
+                    replies: []
+                }
+            ]
+        };
+
+        // Transport ads functionality
+        let currentTransportAdIndex = 0;
+        let transportAdsInterval;
+        let transportAds = [];
+
+        // Initialize app
+        function initApp() {
+            establishments = [...sampleEstablishments];
+            comments = {...sampleComments};
+            initPhotoAlbums();
+            loadEstablishments();
+            loadSponsoredEstablishments();
+            loadTransportAds();
+            // Initialize transport ads navigation after DOM is ready
+            setTimeout(() => {
+                initTransportAdsNavigation();
+            }, 100);
+        }
+
+        // Load establishments
+        function loadEstablishments() {
+            const grid = document.getElementById('establishments-grid');
+            const activeEstablishments = establishments.filter(est => est.active && !est.sponsored);
+            
+            grid.innerHTML = activeEstablishments.map(est => createEstablishmentCard(est)).join('');
+        }
+
+        // Load sponsored establishments
+        function loadSponsoredEstablishments() {
+            const grid = document.getElementById('sponsored-grid');
+            const sponsoredEstablishments = establishments.filter(est => est.active && est.sponsored);
+            
+            grid.innerHTML = sponsoredEstablishments.map(est => createEstablishmentCard(est, true)).join('');
+        }
+
+        // Load transport ads
+        function loadTransportAds() {
+            transportAds = establishments.filter(est => est.active && est.sponsored && est.category === 'transporte');
+            
+            const section = document.getElementById('transportAdsSection');
+            const container = document.getElementById('transportAdsContainer');
+            const dotsContainer = document.getElementById('transportAdsDots');
+            
+            if (transportAds.length === 0) {
+                section.classList.add('hidden');
+                return;
+            }
+            
+            section.classList.remove('hidden');
+            currentTransportAdIndex = 0;
+            
+            // Create ads
+            container.innerHTML = transportAds.map(ad => createTransportAd(ad)).join('');
+            
+            // Create dots
+            dotsContainer.innerHTML = transportAds.map((_, index) => 
+                `<button onclick="goToTransportAd(${index})" class="w-3 h-3 rounded-full transition-colors ${index === 0 ? 'bg-blue-600' : 'bg-gray-300'}"></button>`
+            ).join('');
+            
+            // Start auto rotation after a delay
+            setTimeout(() => {
+                startTransportAdsRotation();
+            }, 1000);
+        }
+
+        // Create transport ad
+        function createTransportAd(ad) {
+            return `
+                <div class="min-w-full bg-gradient-to-r ${getCategoryGradient(ad.category)} text-white p-8 cursor-pointer hover:opacity-90 transition-all duration-300" onclick="showEstablishmentDetails(${ad.id})">
+                    <div class="flex items-center justify-between">
+                        <div class="flex-1">
+                            <div class="flex items-center mb-4">
+                                <span class="text-6xl mr-6">${ad.customPhoto ? '' : getCategoryAdIcon(ad.category)}</span>
+                                ${ad.customPhoto ? `<img src="${ad.customPhoto}" alt="${ad.name}" class="w-20 h-20 object-cover rounded-full mr-6">` : ''}
+                                <div>
+                                    <h3 class="text-3xl font-bold mb-2">${ad.name}</h3>
+                                    <p class="text-xl opacity-90">${ad.description}</p>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+                                <div class="flex items-center">
+                                    <span class="mr-2">📍</span>
+                                    <span>${ad.address}</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <span class="mr-2">📞</span>
+                                    <span>
+                                        ${ad.phone ? 
+                                            `<a href="https://wa.me/55${ad.phone.replace(/\D/g, '')}" target="_blank" class="hover:text-gray-200 underline">${ad.phone}</a>` : 
+                                            'Não informado'
+                                        }
+                                    </span>
+                                </div>
+                                <div class="flex items-center">
+                                    <span class="mr-2">⭐</span>
+                                    <span>${ad.rating} (${ad.totalRatings} avaliações)</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="ml-6 text-right">
+                            <div class="bg-white bg-opacity-20 px-4 py-2 rounded-full text-sm font-semibold mb-2">
+                                ${getCategoryLabel(ad.category)}
+                            </div>
+                            <div class="text-2xl font-bold">
+                                Clique para ver detalhes
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Transport ads navigation
+        function initTransportAdsNavigation() {
+            const prevBtn = document.getElementById('prevTransportAd');
+            const nextBtn = document.getElementById('nextTransportAd');
+            
+            if (prevBtn && nextBtn) {
+                // Remove existing listeners
+                prevBtn.replaceWith(prevBtn.cloneNode(true));
+                nextBtn.replaceWith(nextBtn.cloneNode(true));
+                
+                // Get new references
+                const newPrevBtn = document.getElementById('prevTransportAd');
+                const newNextBtn = document.getElementById('nextTransportAd');
+                
+                newPrevBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    stopTransportAdsRotation();
+                    goToTransportAd(currentTransportAdIndex - 1);
+                    setTimeout(startTransportAdsRotation, 3000);
+                });
+                
+                newNextBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    stopTransportAdsRotation();
+                    goToTransportAd(currentTransportAdIndex + 1);
+                    setTimeout(startTransportAdsRotation, 3000);
+                });
+            }
+        }
+
+        function goToTransportAd(index) {
+            if (transportAds.length === 0) return;
+            
+            if (index < 0) index = transportAds.length - 1;
+            if (index >= transportAds.length) index = 0;
+            
+            currentTransportAdIndex = index;
+            
+            const container = document.getElementById('transportAdsContainer');
+            const dots = document.querySelectorAll('#transportAdsDots button');
+            
+            if (container) {
+                container.style.transform = `translateX(-${index * 100}%)`;
+                container.style.transition = 'transform 0.5s ease-in-out';
+            }
+            
+            // Update dots
+            dots.forEach((dot, i) => {
+                if (i === index) {
+                    dot.classList.remove('bg-gray-300');
+                    dot.classList.add('bg-blue-600');
+                } else {
+                    dot.classList.remove('bg-blue-600');
+                    dot.classList.add('bg-gray-300');
+                }
+            });
+        }
+
+        function startTransportAdsRotation() {
+            if (transportAds.length <= 1) return;
+            
+            stopTransportAdsRotation();
+            transportAdsInterval = setInterval(() => {
+                goToTransportAd(currentTransportAdIndex + 1);
+            }, 5000);
+        }
+
+        function stopTransportAdsRotation() {
+            if (transportAdsInterval) {
+                clearInterval(transportAdsInterval);
+                transportAdsInterval = null;
+            }
+        }
+
+        // Helper functions for transport ads
+        function getCategoryGradient(category) {
+            const gradients = {
+                transporte: 'from-blue-600 to-purple-600',
+                restaurante: 'from-green-600 to-blue-600',
+                bar: 'from-orange-600 to-red-600',
+                sorveteria: 'from-pink-600 to-purple-600',
+                farmacia: 'from-green-600 to-teal-600',
+                hospedagem: 'from-indigo-600 to-purple-600',
+                loja: 'from-yellow-600 to-orange-600',
+                camelo: 'from-red-600 to-pink-600',
+                turismo: 'from-purple-600 to-indigo-600'
+            };
+            return gradients[category] || 'from-gray-600 to-gray-800';
+        }
+
+        function getCategoryAdIcon(category) {
+            const icons = {
+                transporte: '🚗',
+                restaurante: '🍽️',
+                bar: '🍺',
+                sorveteria: '🍦',
+                farmacia: '💊',
+                hospedagem: '🏨',
+                loja: '🛍️',
+                camelo: '🛒',
+                turismo: '🏛️'
+            };
+            return icons[category] || '🏪';
+        }
+
+        function getCategoryLabel(category) {
+            const labels = {
+                transporte: 'Transporte',
+                restaurante: 'Restaurante',
+                bar: 'Bar',
+                sorveteria: 'Sorveteria',
+                farmacia: 'Farmácia',
+                hospedagem: 'Hospedagem',
+                loja: 'Loja',
+                camelo: 'Camelô',
+                turismo: 'Turismo'
+            };
+            return labels[category] || 'Estabelecimento';
+        }
+
+        // Create establishment card
+        function createEstablishmentCard(est, isSponsored = false) {
+            const categoryIcons = {
+                restaurante: 'REST',
+                bar: 'BAR',
+                sorveteria: 'SORV',
+                farmacia: 'FARM',
+                hospedagem: 'HOSP',
+                loja: 'LOJA',
+                camelo: 'CAM',
+                transporte: 'TRAN',
+                turismo: 'TUR'
+            };
+
+            let sponsoredBadge = '';
+            if (isSponsored && est.highlightLevel) {
+                if (est.highlightLevel === 'premium') {
+                    sponsoredBadge = '<div class="absolute top-3 right-3 bg-gradient-to-r from-yellow-400 to-orange-500 text-black px-3 py-1 rounded-full text-xs font-bold shadow-lg">⭐ PREMIUM</div>';
+                } else if (est.highlightLevel === 'basic') {
+                    sponsoredBadge = '<div class="absolute top-3 right-3 bg-gradient-to-r from-blue-400 to-blue-600 text-white px-3 py-1 rounded-full text-xs font-bold shadow-lg">✨ DESTAQUE</div>';
+                }
+            }
+
+            return `
+                <div class="establishment-card card-hover bg-white rounded-xl shadow-lg overflow-hidden relative" data-category="${est.category}" data-name="${est.name.toLowerCase()}">
+                    ${sponsoredBadge}
+                    <div class="h-48 bg-gradient-to-r from-blue-400 to-purple-500 flex items-center justify-center relative">
+                        ${est.customPhoto ? 
+                            `<img src="${est.customPhoto}" alt="${est.name}" class="w-full h-full object-cover">` :
+                            est.photoAlbum && est.photoAlbum.length > 0 ?
+                            `<img src="${est.photoAlbum[0]}" alt="${est.name}" class="w-full h-full object-cover">` :
+                            `<div class="text-white text-center">
+                                <div class="text-6xl mb-2">${getCategoryIcon(est.category)}</div>
+                                <div class="text-sm opacity-80">${est.category.toUpperCase()}</div>
+                            </div>`
+                        }
+                        ${est.customVideo ? `
+                            <div class="absolute bottom-2 right-2 bg-black bg-opacity-50 text-white px-2 py-1 rounded text-xs">
+                                📹 Vídeo
+                            </div>
+                        ` : ''}
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="text-xl font-semibold text-gray-800">${est.name}</h3>
+                            <span class="bg-green-100 text-green-800 px-2 py-1 rounded-full text-xs font-medium">Aberto</span>
+                        </div>
+                        <p class="text-gray-600 mb-3">${est.description}</p>
+                        <div class="flex items-center mb-3">
+                            <div class="star-rating text-lg">${'⭐'.repeat(Math.floor(est.rating))}</div>
+                            <span class="ml-2 text-gray-600 text-sm">(${est.rating}) • ${est.totalRatings} avaliações</span>
+                        </div>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-blue-600 font-semibold capitalize">${est.category}</span>
+                            <span class="text-gray-500 text-sm">📍 ${est.address.split(',')[0]}</span>
+                        </div>
+                        <button onclick="showEstablishmentDetails(${est.id})" class="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                            Ver Detalhes
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Filter by category
+        function filterCategory(category) {
+            const cards = document.querySelectorAll('.establishment-card');
+            const buttons = document.querySelectorAll('.category-btn');
+            
+            // Update button styles
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-blue-600', 'text-white');
+                btn.classList.add('bg-gray-200', 'text-gray-700');
+            });
+            event.target.classList.remove('bg-gray-200', 'text-gray-700');
+            event.target.classList.add('bg-blue-600', 'text-white');
+            
+            // Filter cards
+            cards.forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Search establishments
+        function searchEstablishments() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const cards = document.querySelectorAll('.establishment-card');
+            
+            cards.forEach(card => {
+                const name = card.dataset.name;
+                if (name.includes(searchTerm)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Show establishment details
+        function showEstablishmentDetails(id) {
+            const establishment = establishments.find(est => est.id === id);
+            if (!establishment) {
+                alert('Estabelecimento não encontrado.');
+                return;
+            }
+            
+            const modal = document.getElementById('detailsModal');
+            const content = document.getElementById('detailsContent');
+            
+            const establishmentComments = comments[id] || [];
+            
+            content.innerHTML = `
+                <div class="mb-6">
+                    <h2 class="text-2xl font-bold mb-2">${establishment.name}</h2>
+                    <p class="text-blue-600 font-semibold mb-3 capitalize">${establishment.category}</p>
+                    <p class="text-gray-600 mb-4">${establishment.description}</p>
+                    
+                    ${establishment.customVideo ? `
+                        <div class="mb-4">
+                            <h4 class="font-semibold mb-2">📹 Vídeo do Estabelecimento</h4>
+                            <video src="${establishment.customVideo}" controls class="w-full max-w-md rounded-lg" style="max-height: 300px;">
+                                Seu navegador não suporta vídeos.
+                            </video>
+                        </div>
+                    ` : ''}
+                    
+                    ${establishment.photoAlbum && establishment.photoAlbum.length > 0 ? `
+                        <div class="mb-4">
+                            <h4 class="font-semibold mb-2">📸 Fotos</h4>
+                            <div class="grid grid-cols-2 md:grid-cols-3 gap-2">
+                                ${establishment.photoAlbum.map(photo => `
+                                    <img src="${photo}" alt="Foto do estabelecimento" class="w-full h-24 object-cover rounded cursor-pointer hover:opacity-80" onclick="showPhotoModal('${photo}')">
+                                `).join('')}
+                            </div>
+                        </div>
+                    ` : ''}
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                        <div>
+                            <h4 class="font-semibold mb-2">📍 Informações</h4>
+                            <p class="text-sm text-gray-600 mb-1"><strong>Endereço:</strong> ${establishment.address}</p>
+                            ${establishment.locationLink ? `
+                                <a href="${establishment.locationLink}" target="_blank" class="text-blue-600 hover:text-blue-800 text-sm underline mb-1 block">
+                                    🗺️ Ver no Google Maps
+                                </a>
+                            ` : ''}
+                            <p class="text-sm text-gray-600 mb-1"><strong>Telefone:</strong> 
+                                ${establishment.phone && establishment.phone !== 'Telefone não informado.' && establishment.phone !== 'Não informado' ? 
+                                    `<a href="https://wa.me/55${establishment.phone.replace(/\D/g, '')}" target="_blank" class="text-green-600 hover:text-green-800 underline font-medium">📱 ${establishment.phone}</a>` : 
+                                    establishment.phone
+                                }
+                            </p>
+                            <p class="text-sm text-gray-600"><strong>Horário:</strong> ${establishment.hours}</p>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold mb-2">⭐ Avaliação</h4>
+                            <div class="flex items-center mb-2">
+                                <div class="star-rating text-xl">${'⭐'.repeat(Math.floor(establishment.rating))}</div>
+                                <span class="ml-2 text-lg font-semibold">${establishment.rating}</span>
+                            </div>
+                            <p class="text-sm text-gray-600">${establishment.totalRatings} avaliações</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-6 p-4 bg-gray-50 rounded-lg">
+                    <h4 class="font-semibold mb-3">Deixe sua Avaliação</h4>
+                    ${currentUser && currentUser.type === 'romeiro' ? `
+                        <div class="mb-3">
+                            <label class="block text-sm font-medium mb-1">Sua nota:</label>
+                            <div class="flex space-x-1">
+                                ${[1,2,3,4,5].map(star => `
+                                    <button onclick="setRating(${star})" class="rating-star text-2xl text-gray-300 hover:text-yellow-400" data-rating="${star}">⭐</button>
+                                `).join('')}
+                            </div>
+                        </div>
+                        <textarea id="commentText" placeholder="Conte sua experiência..." class="w-full p-3 border border-gray-300 rounded-lg resize-none" rows="3"></textarea>
+                        <button onclick="submitReview(${id})" class="mt-3 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">
+                            Enviar Avaliação
+                        </button>
+                    ` : `
+                        <div class="text-center py-6">
+                            <div class="text-4xl mb-3">🔒</div>
+                            <p class="text-gray-600 mb-4">Faça login para avaliar este estabelecimento</p>
+                            <div class="flex space-x-3 justify-center">
+                                <button onclick="closeModal('detailsModal'); showLogin();" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">
+                                    Fazer Login
+                                </button>
+                                <button onclick="closeModal('detailsModal'); showRegister('romeiro');" class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700">
+                                    Cadastrar-se
+                                </button>
+                            </div>
+                        </div>
+                    `}
+                </div>
+
+                <div>
+                    <h4 class="font-semibold mb-4">💬 Comentários (${establishmentComments.length})</h4>
+                    <div class="space-y-4 max-h-60 overflow-y-auto">
+                        ${establishmentComments.length > 0 ? establishmentComments.map(comment => `
+                            <div class="border-b border-gray-200 pb-3 mb-3">
+                                <div class="flex justify-between items-start mb-2">
+                                    <div>
+                                        <p class="font-medium text-sm">${comment.user}</p>
+                                        <div class="star-rating text-sm">${'⭐'.repeat(comment.rating)}</div>
+                                    </div>
+                                    <span class="text-xs text-gray-500">${comment.date}</span>
+                                </div>
+                                <p class="text-gray-700 text-sm mb-2">${comment.comment}</p>
+                                
+                                ${comment.replies && comment.replies.length > 0 ? `
+                                    <div class="ml-4 mt-2 p-2 bg-gray-50 rounded">
+                                        ${comment.replies.map(reply => `
+                                            <div class="text-sm">
+                                                <p class="font-medium text-blue-600">${reply.user} (Proprietário)</p>
+                                                <p class="text-gray-700">${reply.text}</p>
+                                                <span class="text-xs text-gray-500">${reply.date}</span>
+                                            </div>
+                                        `).join('')}
+                                    </div>
+                                ` : ''}
+                                
+                                <div class="flex space-x-2 mt-2">
+                                    ${currentUser && currentUser.type === 'admin' ? `
+                                        <button onclick="adminReplyToComment(${id}, ${comment.id})" class="text-blue-600 text-xs hover:text-blue-800">
+                                            Responder como Admin
+                                        </button>
+                                        <button onclick="deleteComment(${id}, ${comment.id})" class="text-red-600 text-xs hover:text-red-800">
+                                            Excluir comentário
+                                        </button>
+                                    ` : ''}
+                                </div>
+                            </div>
+                        `).join('') : '<p class="text-gray-500 text-center py-4">Nenhum comentário ainda. Seja o primeiro!</p>'}
+                    </div>
+                </div>
+            `;
+            
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            
+            // Add star hover effects after modal is shown
+            setTimeout(() => {
+                addStarHoverEffects();
+            }, 100);
+        }
+
+        // Rating functionality
+        let selectedRating = 0;
+        
+        function setRating(rating) {
+            selectedRating = rating;
+            const stars = document.querySelectorAll('.rating-star');
+            stars.forEach((star, index) => {
+                if (index < rating) {
+                    star.classList.remove('text-gray-300');
+                    star.classList.add('text-yellow-400');
+                    star.style.transform = 'scale(1.1)';
+                } else {
+                    star.classList.remove('text-yellow-400');
+                    star.classList.add('text-gray-300');
+                    star.style.transform = 'scale(1)';
+                }
+            });
+        }
+
+        // Add hover effects for stars
+        function addStarHoverEffects() {
+            const stars = document.querySelectorAll('.rating-star');
+            stars.forEach((star, index) => {
+                star.addEventListener('mouseenter', () => {
+                    for (let i = 0; i <= index; i++) {
+                        stars[i].classList.remove('text-gray-300');
+                        stars[i].classList.add('text-yellow-300');
+                    }
+                });
+                
+                star.addEventListener('mouseleave', () => {
+                    stars.forEach((s, i) => {
+                        if (i < selectedRating) {
+                            s.classList.remove('text-gray-300', 'text-yellow-300');
+                            s.classList.add('text-yellow-400');
+                        } else {
+                            s.classList.remove('text-yellow-400', 'text-yellow-300');
+                            s.classList.add('text-gray-300');
+                        }
+                    });
+                });
+            });
+        }
+
+        // Submit review
+        function submitReview(establishmentId) {
+            if (!currentUser) {
+                showLoginOrRegisterPopup();
+                return;
+            }
+            
+            if (currentUser.type !== 'romeiro') {
+                alert('Apenas romeiros podem avaliar estabelecimentos.');
+                return;
+            }
+            
+            // Check daily evaluation limit
+            const today = new Date().toDateString();
+            const userKey = currentUser.email;
+            
+            if (!userEvaluations[userKey]) {
+                userEvaluations[userKey] = {};
+            }
+            
+            if (!userEvaluations[userKey][today]) {
+                userEvaluations[userKey][today] = [];
+            }
+            
+            // Check if user already evaluated this establishment today
+            if (userEvaluations[userKey][today].includes(establishmentId)) {
+                alert('Você já avaliou este estabelecimento hoje. Tente novamente amanhã.');
+                return;
+            }
+            
+            if (selectedRating === 0) {
+                alert('Por favor, selecione uma nota.');
+                return;
+            }
+            
+            const commentText = document.getElementById('commentText').value.trim();
+            if (!commentText) {
+                alert('Por favor, escreva um comentário.');
+                return;
+            }
+            
+            // Check if user already reviewed this establishment
+            if (!comments[establishmentId]) {
+                comments[establishmentId] = [];
+            }
+            
+            const existingReview = comments[establishmentId].find(c => c.userId === currentUser.email);
+            if (existingReview) {
+                if (!confirm('Você já avaliou este estabelecimento. Deseja atualizar sua avaliação?')) {
+                    return;
+                }
+                // Remove existing review
+                comments[establishmentId] = comments[establishmentId].filter(c => c.userId !== currentUser.email);
+            }
+            
+            const newComment = {
+                id: Date.now(),
+                user: currentUser.name,
+                userId: currentUser.email,
+                rating: selectedRating,
+                comment: commentText,
+                date: new Date().toLocaleDateString('pt-BR'),
+                replies: []
+            };
+            
+            comments[establishmentId].push(newComment);
+            
+            // Track this evaluation
+            userEvaluations[userKey][today].push(establishmentId);
+            
+            // Update establishment rating
+            const establishment = establishments.find(est => est.id === establishmentId);
+            const allRatings = comments[establishmentId].map(c => c.rating);
+            establishment.rating = parseFloat((allRatings.reduce((a, b) => a + b, 0) / allRatings.length).toFixed(1));
+            establishment.totalRatings = allRatings.length;
+            
+            // Reset form
+            selectedRating = 0;
+            document.getElementById('commentText').value = '';
+            
+            alert('Avaliação enviada com sucesso!');
+            showEstablishmentDetails(establishmentId); // Refresh the modal
+            loadEstablishments();
+            loadSponsoredEstablishments();
+        }
+
+        // Authentication functions
+        function showLogin() {
+            document.getElementById('loginModal').classList.remove('hidden');
+            document.getElementById('loginModal').classList.add('flex');
+        }
+
+
+
+        function showBusinessRegister() {
+            document.getElementById('businessRegisterModal').classList.remove('hidden');
+            document.getElementById('businessRegisterModal').classList.add('flex');
+        }
+
+        function showRegister(userType) {
+            const modal = document.getElementById('registerModal');
+            modal.dataset.userType = userType;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        // Store registered users
+        let registeredUsers = [];
+
+        // Helper function to check if email is already used
+        function isEmailAlreadyUsed(email) {
+            // Check in registered users (romeiros)
+            if (registeredUsers.find(user => user.email === email)) {
+                return true;
+            }
+            
+            // Check in establishments (collaborators)
+            if (establishments.find(est => est.ownerId === email.split('@')[0])) {
+                return true;
+            }
+            
+            // Check admin email
+            if (email === 'admin@admin.com') {
+                return true;
+            }
+            
+            return false;
+        }
+
+        // Show login error popup
+        function showLoginErrorPopup(message) {
+            if (confirm(`❌ ${message}\n\nClique em "OK" para tentar novamente ou "Cancelar" para se cadastrar.`)) {
+                // User wants to try again - clear password field
+                document.getElementById('loginPassword').value = '';
+                document.getElementById('loginPassword').focus();
+            } else {
+                // User wants to register
+                closeModal('loginModal');
+                showRegister('romeiro');
+            }
+        }
+
+        // Show user not found popup
+        function showUserNotFoundPopup() {
+            if (confirm(`❌ Usuário não encontrado.\n\nClique em "OK" para se cadastrar como romeiro ou "Cancelar" para se cadastrar como comerciante.`)) {
+                // User wants to register as romeiro
+                closeModal('loginModal');
+                showRegister('romeiro');
+            } else {
+                // User wants to register as business
+                closeModal('loginModal');
+                showBusinessRegister();
+            }
+        }
+
+        function handleLogin(event) {
+            event.preventDefault();
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value;
+            
+            // Enhanced validation
+            if (!email || !password) {
+                alert('❌ Por favor, preencha todos os campos.');
+                if (!email) {
+                    document.getElementById('loginEmail').focus();
+                } else {
+                    document.getElementById('loginPassword').focus();
+                }
+                return;
+            }
+            
+            // Validate email format
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                alert('❌ Formato de email inválido.\n\nPor favor, digite um email válido.\nExemplo: usuario@email.com');
+                document.getElementById('loginEmail').focus();
+                return;
+            }
+            
+            // Validate password length
+            if (password.length < 6) {
+                alert('❌ A senha deve ter pelo menos 6 caracteres.');
+                document.getElementById('loginPassword').focus();
+                return;
+            }
+            
+            // Admin login
+            if (email === 'admin@admin.com' && password === '123456') {
+                currentUser = { type: 'admin', name: 'Administrador', email, password };
+                alert('✅ Login realizado com sucesso! Bem-vindo, Administrador!');
+                showAdminPanel();
+                return;
+            }
+            
+            // Check if email exists in establishments (collaborator)
+            const establishment = establishments.find(est => est.ownerId === email.split('@')[0]);
+            if (establishment) {
+                if (password === '123456') {
+                    currentUser = { type: 'colaborador', name: establishment.owner, email, establishmentId: establishment.id, password };
+                    alert(`✅ Login realizado com sucesso! Bem-vindo, ${establishment.owner}!`);
+                    showCollaboratorPanel();
+                    return;
+                } else {
+                    alert('❌ Senha incorreta.\n\nVerifique sua senha e tente novamente.');
+                    document.getElementById('loginPassword').focus();
+                    return;
+                }
+            }
+            
+            // Check registered users (romeiros)
+            const registeredUser = registeredUsers.find(user => user.email === email);
+            if (registeredUser) {
+                if (registeredUser.password === password) {
+                    currentUser = { ...registeredUser };
+                    alert(`✅ Bem-vindo de volta, ${currentUser.name}!`);
+                    closeModal('loginModal');
+                    updateNavigation();
+                    return;
+                } else {
+                    alert('❌ Senha incorreta.\n\nVerifique sua senha e tente novamente.');
+                    document.getElementById('loginPassword').focus();
+                    return;
+                }
+            }
+            
+            // If no user found
+            alert('❌ Email não encontrado.\n\nVerifique se o email está correto ou cadastre-se primeiro.');
+            document.getElementById('loginEmail').focus();
+        }
+
+        function handleRegister(event) {
+            event.preventDefault();
+            const name = document.getElementById('registerName').value.trim();
+            const email = document.getElementById('registerEmail').value.trim();
+            const password = document.getElementById('registerPassword').value;
+            const passwordConfirm = document.getElementById('registerPasswordConfirm').value;
+            
+            // Enhanced validation with specific error messages
+            if (!name) {
+                alert('❌ O nome completo é obrigatório.');
+                document.getElementById('registerName').focus();
+                return;
+            }
+            
+            if (name.length < 3) {
+                alert('❌ O nome deve ter pelo menos 3 caracteres.');
+                document.getElementById('registerName').focus();
+                return;
+            }
+            
+            if (!email) {
+                alert('❌ O email é obrigatório.');
+                document.getElementById('registerEmail').focus();
+                return;
+            }
+            
+            // Validate email format
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                alert('❌ Formato de email inválido.\n\nPor favor, digite um email válido.\nExemplo: usuario@email.com');
+                document.getElementById('registerEmail').focus();
+                return;
+            }
+            
+            if (!password) {
+                alert('❌ A senha é obrigatória.');
+                document.getElementById('registerPassword').focus();
+                return;
+            }
+            
+            if (password.length < 6) {
+                alert('❌ A senha deve ter pelo menos 6 caracteres.');
+                document.getElementById('registerPassword').focus();
+                return;
+            }
+            
+            if (!passwordConfirm) {
+                alert('❌ Por favor, confirme sua senha.');
+                document.getElementById('registerPasswordConfirm').focus();
+                return;
+            }
+            
+            if (password !== passwordConfirm) {
+                alert('❌ As senhas não coincidem.\n\nPor favor, verifique e digite as senhas novamente.');
+                document.getElementById('registerPasswordConfirm').focus();
+                return;
+            }
+            
+            // Check if email already exists in any system
+            if (isEmailAlreadyUsed(email)) {
+                alert('❌ Este email já está cadastrado no sistema.\n\nTente fazer login ou use outro email.');
+                document.getElementById('registerEmail').focus();
+                return;
+            }
+            
+            // Create and store romeiro user
+            const newUser = { type: 'romeiro', name, email, password };
+            registeredUsers.push(newUser);
+            currentUser = { ...newUser };
+            
+            alert(`Cadastro realizado com sucesso! Bem-vindo(a), ${name}!`);
+            
+            // Clear form
+            document.getElementById('registerName').value = '';
+            document.getElementById('registerEmail').value = '';
+            document.getElementById('registerPassword').value = '';
+            document.getElementById('registerPasswordConfirm').value = '';
+            
+            closeModal('registerModal');
+            updateNavigation();
+        }
+        
+        // Business registration handler
+        function handleBusinessRegister(event) {
+            event.preventDefault();
+            
+            const ownerName = document.getElementById('businessOwnerName').value.trim();
+            const email = document.getElementById('businessEmail').value.trim();
+            const password = document.getElementById('businessPassword').value;
+            const businessName = document.getElementById('businessName').value.trim();
+            const category = document.getElementById('businessCategory').value;
+            const phone = document.getElementById('businessPhone').value.trim();
+            const address = document.getElementById('businessAddress').value.trim();
+            const description = document.getElementById('businessDescription').value.trim();
+            const openTime = document.getElementById('businessOpenTime').value;
+            const closeTime = document.getElementById('businessCloseTime').value;
+            
+            // Enhanced validation with specific error messages
+            if (!ownerName) {
+                alert('❌ O nome do proprietário é obrigatório.');
+                document.getElementById('businessOwnerName').focus();
+                return;
+            }
+            
+            if (ownerName.length < 3) {
+                alert('❌ O nome do proprietário deve ter pelo menos 3 caracteres.');
+                document.getElementById('businessOwnerName').focus();
+                return;
+            }
+            
+            if (!email) {
+                alert('❌ O email é obrigatório.');
+                document.getElementById('businessEmail').focus();
+                return;
+            }
+            
+            // Validate email format
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                alert('❌ Formato de email inválido.\n\nPor favor, digite um email válido.\nExemplo: comerciante@email.com');
+                document.getElementById('businessEmail').focus();
+                return;
+            }
+            
+            if (!password) {
+                alert('❌ A senha é obrigatória.');
+                document.getElementById('businessPassword').focus();
+                return;
+            }
+            
+            if (password.length < 6) {
+                alert('❌ A senha deve ter pelo menos 6 caracteres.');
+                document.getElementById('businessPassword').focus();
+                return;
+            }
+            
+            const passwordConfirm = document.getElementById('businessPasswordConfirm').value;
+            if (!passwordConfirm) {
+                alert('❌ Por favor, confirme sua senha.');
+                document.getElementById('businessPasswordConfirm').focus();
+                return;
+            }
+            
+            if (password !== passwordConfirm) {
+                alert('❌ As senhas não coincidem.\n\nPor favor, verifique e digite as senhas novamente.');
+                document.getElementById('businessPasswordConfirm').focus();
+                return;
+            }
+            
+            if (!businessName) {
+                alert('❌ O nome do estabelecimento é obrigatório.');
+                document.getElementById('businessName').focus();
+                return;
+            }
+            
+            if (businessName.length < 3) {
+                alert('❌ O nome do estabelecimento deve ter pelo menos 3 caracteres.');
+                document.getElementById('businessName').focus();
+                return;
+            }
+            
+            if (!category) {
+                alert('❌ Por favor, selecione uma categoria para seu estabelecimento.');
+                document.getElementById('businessCategory').focus();
+                return;
+            }
+            
+            if (!phone) {
+                alert('❌ O telefone é obrigatório.');
+                document.getElementById('businessPhone').focus();
+                return;
+            }
+            
+            // Validate phone format
+            const phoneRegex = /^\(\d{2}\)\s?\d{4,5}-?\d{4}$/;
+            if (!phoneRegex.test(phone) && !phone.match(/^\d{10,11}$/)) {
+                alert('❌ Formato de telefone inválido.\n\nUse um destes formatos:\n• (77) 99999-9999\n• (77) 9999-9999\n• 77999999999');
+                document.getElementById('businessPhone').focus();
+                return;
+            }
+            
+            if (!address) {
+                alert('❌ O endereço completo é obrigatório.');
+                document.getElementById('businessAddress').focus();
+                return;
+            }
+            
+            if (address.length < 10) {
+                alert('❌ Por favor, informe um endereço mais detalhado (rua, número, bairro).');
+                document.getElementById('businessAddress').focus();
+                return;
+            }
+            
+            if (!description) {
+                alert('❌ A descrição do estabelecimento é obrigatória.');
+                document.getElementById('businessDescription').focus();
+                return;
+            }
+            
+            if (description.length < 10) {
+                alert('❌ A descrição deve ter pelo menos 10 caracteres.');
+                document.getElementById('businessDescription').focus();
+                return;
+            }
+            
+            // Check if email already exists in any system
+            if (isEmailAlreadyUsed(email)) {
+                alert('❌ Este email já está cadastrado no sistema.\n\nTente fazer login ou use outro email.');
+                document.getElementById('businessEmail').focus();
+                return;
+            }
+            
+            // Get selected days
+            const days = [];
+            const dayIds = ['seg', 'ter', 'qua', 'qui', 'sex', 'sab', 'dom'];
+            const dayNames = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sab', 'Dom'];
+            
+            dayIds.forEach((dayId, index) => {
+                if (document.getElementById(dayId).checked) {
+                    days.push(dayNames[index]);
+                }
+            });
+            
+            // Format hours
+            let hoursText = 'Horário não informado';
+            if (days.length > 0 && openTime && closeTime) {
+                const daysText = days.length === 7 ? 'Seg-Dom' : days.join(', ');
+                hoursText = `${daysText}: ${openTime}-${closeTime}`;
+            } else if (days.length > 0) {
+                const daysText = days.length === 7 ? 'Seg-Dom' : days.join(', ');
+                hoursText = `${daysText}: Horário a definir`;
+            }
+            
+            // Generate location link
+            const locationQuery = encodeURIComponent(`${businessName} ${address} Bom Jesus da Lapa BA`);
+            const locationLink = `https://maps.google.com/?q=${locationQuery}`;
+            
+            // Create new establishment
+            const newEstablishment = {
+                id: Date.now(),
+                name: businessName,
+                category: category,
+                description: description || 'Descrição não informada.',
+                address: address || 'Endereço não informado.',
+                locationLink: '',
+                phone: phone || 'Telefone não informado.',
+                hours: hoursText,
+                owner: ownerName,
+                ownerId: email.split('@')[0],
+                active: true,
+                sponsored: false,
+                photos: [getCategoryIcon(category)],
+                rating: 0,
+                totalRatings: 0,
+                workingDays: days,
+                openTime: openTime,
+                closeTime: closeTime
+            };
+            
+            establishments.push(newEstablishment);
+            loadEstablishments();
+            loadSponsoredEstablishments();
+            loadTransportAds();
+            
+            currentUser = { 
+                type: 'colaborador', 
+                name: ownerName, 
+                email, 
+                establishmentId: newEstablishment.id,
+                password: password 
+            };
+            
+            alert(`Estabelecimento cadastrado com sucesso! Bem-vindo(a), ${ownerName}!`);
+            
+            // Clear form
+            document.getElementById('businessOwnerName').value = '';
+            document.getElementById('businessEmail').value = '';
+            document.getElementById('businessPassword').value = '';
+            document.getElementById('businessPasswordConfirm').value = '';
+            document.getElementById('businessName').value = '';
+            document.getElementById('businessCategory').value = '';
+            document.getElementById('businessPhone').value = '';
+            document.getElementById('businessAddress').value = '';
+            document.getElementById('businessDescription').value = '';
+            document.getElementById('businessOpenTime').value = '08:00';
+            document.getElementById('businessCloseTime').value = '18:00';
+            document.getElementById('businessPhoto').value = '';
+            
+            // Reset checkboxes
+            dayIds.forEach(dayId => {
+                document.getElementById(dayId).checked = true;
+            });
+            
+            closeModal('businessRegisterModal');
+            showCollaboratorPanel();
+        }
+
+        // Helper function to get category icon
+        function getCategoryIcon(category) {
+            const icons = {
+                restaurante: '🍽️',
+                bar: '🍺',
+                sorveteria: '🍦',
+                farmacia: '💊',
+                hospedagem: '🏨',
+                loja: '🛍️',
+                camelo: '🛒',
+                transporte: '🚗',
+                turismo: '🏛️'
+            };
+            return icons[category] || '🏪';
+        }
+
+        function updateNavigation() {
+            const navButtons = document.getElementById('navButtons');
+            if (currentUser) {
+                if (currentUser.type === 'romeiro') {
+                    navButtons.innerHTML = `
+                        <div class="flex items-center space-x-4">
+                            <span class="text-gray-700">Olá, ${currentUser.name}!</span>
+                            <button onclick="showUserProfile()" class="text-blue-600 hover:text-blue-800 font-medium">Meu Perfil</button>
+                            <button onclick="logout()" class="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition-colors">Sair</button>
+                        </div>
+                    `;
+                } else {
+                    navButtons.innerHTML = `
+                        <span class="text-gray-700">Olá, ${currentUser.name}!</span>
+                        <button onclick="logout()" class="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition-colors">Sair</button>
+                    `;
+                }
+            } else {
+                navButtons.innerHTML = `
+                    <button onclick="showLogin()" class="text-blue-600 hover:text-blue-800 font-medium">Entrar</button>
+                    <button onclick="showRegister('romeiro')" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">Sou Romeiro</button>
+                    <button onclick="showBusinessRegister()" class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition-colors">Sou Comerciante</button>
+                `;
+            }
+        }
+
+        function logout() {
+            currentUser = null;
+            document.getElementById('adminPanel').classList.add('hidden');
+            document.getElementById('collaboratorPanel').classList.add('hidden');
+            updateNavigation();
+            alert('Logout realizado com sucesso!');
+        }
+
+        // Admin panel functions
+        function showAdminPanel() {
+            closeModal('loginModal');
+            document.getElementById('adminPanel').classList.remove('hidden');
+            loadAdminData();
+        }
+
+        function loadAdminData() {
+            document.getElementById('totalEstablishments').textContent = establishments.length;
+            document.getElementById('activeEstablishments').textContent = establishments.filter(est => est.active).length;
+            document.getElementById('sponsoredCount').textContent = establishments.filter(est => est.sponsored).length;
+            document.getElementById('totalComments').textContent = Object.values(comments).flat().length;
+            
+            renderAdminEstablishments(establishments);
+        }
+
+        function renderAdminEstablishments(establishmentsToShow) {
+            const adminList = document.getElementById('adminEstablishmentsList');
+            adminList.innerHTML = establishmentsToShow.map(est => `
+                <div class="border border-gray-200 rounded-lg p-4 mb-4">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3 class="font-semibold">${est.name}</h3>
+                            <p class="text-sm text-gray-600">${est.category} • ${est.owner}</p>
+                            <p class="text-sm ${est.active ? 'text-green-600' : 'text-red-600'}">${est.active ? 'Ativo' : 'Inativo'}</p>
+                            ${est.sponsored && est.highlightLevel ? `
+                                <p class="text-xs ${est.highlightLevel === 'premium' ? 'text-yellow-600' : 'text-blue-600'} font-medium">
+                                    ${est.highlightLevel === 'premium' ? '⭐ Premium' : '✨ Básico'}
+                                </p>
+                            ` : ''}
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <select onchange="changeHighlightLevel(${est.id}, this.value)" class="px-2 py-1 text-xs border rounded">
+                                <option value="">Sem destaque</option>
+                                <option value="basic" ${est.highlightLevel === 'basic' ? 'selected' : ''}>✨ Básico</option>
+                                <option value="premium" ${est.highlightLevel === 'premium' ? 'selected' : ''}>⭐ Premium</option>
+                            </select>
+                            <button onclick="toggleActive(${est.id})" class="px-3 py-1 text-sm rounded ${est.active ? 'bg-red-500 text-white' : 'bg-green-500 text-white'}">
+                                ${est.active ? 'Desativar' : 'Ativar'}
+                            </button>
+                            ${est.category === 'turismo' ? `
+                                <button onclick="editTouristAttraction(${est.id})" class="px-3 py-1 text-sm bg-purple-500 text-white rounded">
+                                    Editar
+                                </button>
+                            ` : ''}
+                            <button onclick="deleteEstablishment(${est.id})" class="px-3 py-1 text-sm bg-red-600 text-white rounded">
+                                Excluir
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function searchAdminEstablishments() {
+            const searchTerm = document.getElementById('adminSearchInput').value.toLowerCase();
+            const filteredEstablishments = establishments.filter(est => 
+                est.name.toLowerCase().includes(searchTerm) ||
+                est.owner.toLowerCase().includes(searchTerm) ||
+                est.category.toLowerCase().includes(searchTerm)
+            );
+            renderAdminEstablishments(filteredEstablishments);
+        }
+
+        function changeHighlightLevel(id, level) {
+            const establishment = establishments.find(est => est.id === id);
+            if (establishment) {
+                if (level === '') {
+                    establishment.sponsored = false;
+                    establishment.highlightLevel = null;
+                } else {
+                    establishment.sponsored = true;
+                    establishment.highlightLevel = level;
+                }
+                loadAdminData();
+                loadEstablishments();
+                loadSponsoredEstablishments();
+                loadTransportAds();
+            }
+        }
+
+
+
+        function toggleActive(id) {
+            const establishment = establishments.find(est => est.id === id);
+            establishment.active = !establishment.active;
+            loadAdminData();
+            loadEstablishments();
+            loadSponsoredEstablishments();
+            loadTransportAds();
+        }
+
+        function deleteEstablishment(id) {
+            if (confirm('⚠️ Tem certeza que deseja excluir este estabelecimento?\n\nEsta ação não pode ser desfeita e removerá:\n• O estabelecimento\n• Todos os comentários\n• Todas as avaliações')) {
+                const establishment = establishments.find(est => est.id === id);
+                if (establishment) {
+                    const establishmentName = establishment.name;
+                    
+                    // Remove establishment from array
+                    establishments = establishments.filter(est => est.id !== id);
+                    
+                    // Remove all comments for this establishment
+                    if (comments[id]) {
+                        delete comments[id];
+                    }
+                    
+                    // Remove from user evaluations if exists
+                    Object.keys(userEvaluations).forEach(userKey => {
+                        Object.keys(userEvaluations[userKey]).forEach(date => {
+                            userEvaluations[userKey][date] = userEvaluations[userKey][date].filter(estId => estId !== id);
+                        });
+                    });
+                    
+                    alert(`✅ ${establishmentName} foi excluído com sucesso!`);
+                    
+                    // Refresh all views
+                    loadAdminData();
+                    loadEstablishments();
+                    loadSponsoredEstablishments();
+                    loadTransportAds();
+                } else {
+                    alert('❌ Estabelecimento não encontrado.');
+                }
+            }
+        }
+
+        function deleteComment(establishmentId, commentId) {
+            if (confirm('⚠️ Tem certeza que deseja excluir este comentário?\n\nEsta ação não pode ser desfeita.')) {
+                if (comments[establishmentId]) {
+                    const originalLength = comments[establishmentId].length;
+                    comments[establishmentId] = comments[establishmentId].filter(c => c.id !== commentId);
+                    
+                    if (comments[establishmentId].length < originalLength) {
+                        // Update establishment rating after comment deletion
+                        const establishment = establishments.find(est => est.id === establishmentId);
+                        if (establishment && comments[establishmentId].length > 0) {
+                            const allRatings = comments[establishmentId].map(c => c.rating);
+                            establishment.rating = parseFloat((allRatings.reduce((a, b) => a + b, 0) / allRatings.length).toFixed(1));
+                            establishment.totalRatings = allRatings.length;
+                        } else if (establishment) {
+                            establishment.rating = 0;
+                            establishment.totalRatings = 0;
+                        }
+                        
+                        alert('✅ Comentário excluído com sucesso!');
+                        showEstablishmentDetails(establishmentId);
+                        loadAdminData();
+                        loadEstablishments();
+                        loadSponsoredEstablishments();
+                        loadTransportAds();
+                    } else {
+                        alert('❌ Erro ao excluir comentário. Comentário não encontrado.');
+                    }
+                } else {
+                    alert('❌ Nenhum comentário encontrado para este estabelecimento.');
+                }
+            }
+        }
+
+        // Edit footer functions
+        function showEditFooter() {
+            // Load current footer values
+            const currentEmail = document.getElementById('footerEmail').textContent;
+            const currentPhone = document.getElementById('footerPhone').textContent;
+            const currentAddress = document.getElementById('footerAddress').textContent;
+            
+            document.getElementById('editFooterEmailInput').value = currentEmail;
+            document.getElementById('editFooterPhoneInput').value = currentPhone;
+            document.getElementById('editFooterAddressInput').value = currentAddress;
+            
+            document.getElementById('editFooterModal').classList.remove('hidden');
+            document.getElementById('editFooterModal').classList.add('flex');
+        }
+
+        function handleEditFooter(event) {
+            event.preventDefault();
+            
+            const newEmail = document.getElementById('editFooterEmailInput').value.trim();
+            const newPhone = document.getElementById('editFooterPhoneInput').value.trim();
+            const newAddress = document.getElementById('editFooterAddressInput').value.trim();
+            
+            if (!newEmail || !newPhone || !newAddress) {
+                alert('Por favor, preencha todos os campos.');
+                return;
+            }
+            
+            if (!newEmail.includes('@') || !newEmail.includes('.')) {
+                alert('Por favor, informe um email válido.');
+                return;
+            }
+            
+            // Update footer content
+            document.getElementById('footerEmail').textContent = newEmail;
+            document.getElementById('footerPhone').innerHTML = `<a href="https://wa.me/55${newPhone.replace(/\D/g, '')}" target="_blank" class="hover:text-gray-300 transition-colors">📱 ${newPhone}</a>`;
+            document.getElementById('footerAddress').textContent = newAddress;
+            
+            showConfirmation('Rodapé Atualizado!', 'As informações de contato foram atualizadas com sucesso.', '📞');
+            closeModal('editFooterModal');
+        }
+
+        // Tourist attraction functions
+        function showAddTouristAttraction() {
+            document.getElementById('touristAttractionModal').classList.remove('hidden');
+            document.getElementById('touristAttractionModal').classList.add('flex');
+        }
+
+        function handleAddTouristAttraction(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('touristName').value.trim();
+            const description = document.getElementById('touristDescription').value.trim();
+            const address = document.getElementById('touristAddress').value.trim();
+            const phone = document.getElementById('touristPhone').value.trim();
+            const hours = document.getElementById('touristHours').value.trim();
+            const icon = document.getElementById('touristIcon').value;
+            
+            if (!name || !description || !address) {
+                alert('Por favor, preencha todos os campos obrigatórios.');
+                return;
+            }
+            
+            // Generate location link
+            const locationQuery = encodeURIComponent(`${name} ${address} Bom Jesus da Lapa BA`);
+            const locationLink = `https://maps.google.com/?q=${locationQuery}`;
+            
+            // Create new tourist attraction
+            const newAttraction = {
+                id: Date.now(),
+                name: name,
+                category: 'turismo',
+                description: description,
+                address: address,
+                locationLink: locationLink,
+                phone: phone || 'Não informado',
+                hours: hours || 'Consultar no local',
+                owner: 'Administração',
+                ownerId: 'admin',
+                active: true,
+                sponsored: false,
+                photos: [icon],
+                photoAlbum: window.tempTouristPhotos || [],
+                rating: 0,
+                totalRatings: 0
+            };
+            
+            establishments.push(newAttraction);
+            loadEstablishments();
+            loadSponsoredEstablishments();
+            loadAdminData();
+            
+            alert('Ponto turístico adicionado com sucesso!');
+            closeModal('touristAttractionModal');
+            
+            // Reset form
+            document.getElementById('touristName').value = '';
+            document.getElementById('touristDescription').value = '';
+            document.getElementById('touristAddress').value = '';
+            document.getElementById('touristPhone').value = '';
+            document.getElementById('touristHours').value = '';
+            document.getElementById('touristIcon').value = '🏛️';
+            document.getElementById('touristPhotos').value = '';
+            document.getElementById('touristPhotoPreview').innerHTML = '';
+            window.tempTouristPhotos = [];
+        }
+
+        // Collaborator panel functions
+        function showCollaboratorPanel() {
+            closeModal('loginModal');
+            document.getElementById('collaboratorPanel').classList.remove('hidden');
+            loadCollaboratorData();
+        }
+
+        function loadCollaboratorData() {
+            const establishment = establishments.find(est => est.id === currentUser.establishmentId);
+            if (!establishment) {
+                alert('Estabelecimento não encontrado. Fazendo logout...');
+                logout();
+                return;
+            }
+            
+            const establishmentComments = comments[establishment.id] || [];
+            
+            document.getElementById('collaboratorContent').innerHTML = `
+                <!-- Navigation Menu -->
+                <div class="bg-white rounded-lg shadow-lg p-4 mb-6">
+                    <div class="flex flex-wrap gap-4 justify-center">
+                        <button onclick="showEditProfile()" class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors flex items-center space-x-2">
+                            <span>✏️</span>
+                            <span>Editar Perfil</span>
+                        </button>
+                        <button onclick="showComments()" class="bg-green-600 text-white px-6 py-2 rounded-lg hover:bg-green-700 transition-colors flex items-center space-x-2">
+                            <span>💬</span>
+                            <span>Ver Comentários</span>
+                        </button>
+                        <button onclick="goToMainPage()" class="bg-purple-600 text-white px-6 py-2 rounded-lg hover:bg-purple-700 transition-colors flex items-center space-x-2">
+                            <span>🏠</span>
+                            <span>Tela Inicial</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Content Area -->
+                <div id="collaboratorMainContent">
+                    <!-- Content will be loaded here based on selected option -->
+                </div>
+            `;
+            
+            // Show edit profile by default
+            showEditProfile();
+        }
+
+        function showEditProfile() {
+            const establishment = establishments.find(est => est.id === currentUser.establishmentId);
+            if (!establishment) {
+                alert('Estabelecimento não encontrado. Fazendo logout...');
+                logout();
+                return;
+            }
+            
+            document.getElementById('collaboratorMainContent').innerHTML = `
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h2 class="text-xl font-bold mb-4">✏️ Editar Perfil do Estabelecimento</h2>
+                    <form onsubmit="updateEstablishment(event)">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <!-- Photo Upload Section -->
+                            <div class="mb-6 md:col-span-2">
+                                <label class="block text-sm font-medium mb-2">Foto do Estabelecimento</label>
+                                <div class="flex items-center space-x-4">
+                                    <div class="w-24 h-24 bg-gradient-to-r from-blue-400 to-purple-500 rounded-lg flex items-center justify-center">
+                                        ${establishment.customPhoto ? 
+                                            `<img src="${establishment.customPhoto}" alt="Foto atual" class="w-24 h-24 object-cover rounded-lg">` :
+                                            `<span class="text-4xl" id="currentPhoto">${getCategoryIcon(establishment.category)}</span>`
+                                        }
+                                    </div>
+                                    <div class="flex-1">
+                                        <input type="file" id="editPhoto" accept="image/*" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" onchange="previewPhoto(event)">
+                                        <p class="text-xs text-gray-500 mt-1">Formatos aceitos: JPG, PNG, GIF (máx. 5MB)</p>
+                                        <button type="button" onclick="removePhoto()" class="mt-2 text-red-600 text-sm hover:text-red-800">Remover foto atual</button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Video Upload Section -->
+                            <div class="mb-6 md:col-span-2">
+                                <label class="block text-sm font-medium mb-2">Vídeo do Estabelecimento (Opcional)</label>
+                                <div class="flex items-center space-x-4">
+                                    <div class="w-24 h-24 bg-gradient-to-r from-purple-400 to-pink-500 rounded-lg flex items-center justify-center">
+                                        ${establishment.customVideo ? 
+                                            `<video src="${establishment.customVideo}" class="w-24 h-24 object-cover rounded-lg" muted></video>` :
+                                            `<span class="text-4xl">📹</span>`
+                                        }
+                                    </div>
+                                    <div class="flex-1">
+                                        <input type="file" id="editVideo" accept="video/*" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" onchange="previewVideo(event)">
+                                        <p class="text-xs text-gray-500 mt-1">Formatos aceitos: MP4, MOV, AVI (máx. 50MB)</p>
+                                        ${establishment.customVideo ? `
+                                            <button type="button" onclick="removeVideo()" class="mt-2 text-red-600 text-sm hover:text-red-800">Remover vídeo atual</button>
+                                        ` : ''}
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label class="block text-sm font-medium mb-2">Nome do Estabelecimento</label>
+                                <input type="text" id="editName" value="${establishment.name}" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                            </div>
+                            <div class="mb-4">
+                                <label class="block text-sm font-medium mb-2">Telefone</label>
+                                <input type="text" id="editPhone" value="${establishment.phone === 'Telefone não informado.' ? '' : establishment.phone}" placeholder="(77) 99999-9999" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                            </div>
+                            <div class="mb-4 md:col-span-2">
+                                <label class="block text-sm font-medium mb-2">Descrição</label>
+                                <textarea id="editDescription" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" rows="3" placeholder="Descreva seu estabelecimento...">${establishment.description === 'Descrição não informada.' ? '' : establishment.description}</textarea>
+                            </div>
+                            <div class="mb-4 md:col-span-2">
+                                <label class="block text-sm font-medium mb-2">Endereço Completo</label>
+                                <input type="text" id="editAddress" value="${establishment.address === 'Endereço não informado.' ? '' : establishment.address}" placeholder="Rua, número, bairro" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                            </div>
+                            <div class="mb-4 md:col-span-2">
+                                <label class="block text-sm font-medium mb-2">Link do Google Maps *</label>
+                                <input type="url" id="editLocationLink" value="${establishment.locationLink || ''}" placeholder="https://maps.google.com/?q=..." class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" required>
+                                <p class="text-xs text-gray-500 mt-1">Cole aqui o link do Google Maps do seu estabelecimento (obrigatório)</p>
+                            </div>
+                            <div class="mb-4">
+                                <label class="block text-sm font-medium mb-2">Dias de Funcionamento</label>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <label class="flex items-center">
+                                        <input type="checkbox" id="editSeg" class="mr-2" ${establishment.workingDays && establishment.workingDays.includes('Seg') ? 'checked' : ''}> Segunda
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" id="editTer" class="mr-2" ${establishment.workingDays && establishment.workingDays.includes('Ter') ? 'checked' : ''}> Terça
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" id="editQua" class="mr-2" ${establishment.workingDays && establishment.workingDays.includes('Qua') ? 'checked' : ''}> Quarta
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" id="editQui" class="mr-2" ${establishment.workingDays && establishment.workingDays.includes('Qui') ? 'checked' : ''}> Quinta
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" id="editSex" class="mr-2" ${establishment.workingDays && establishment.workingDays.includes('Sex') ? 'checked' : ''}> Sexta
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" id="editSab" class="mr-2" ${establishment.workingDays && establishment.workingDays.includes('Sab') ? 'checked' : ''}> Sábado
+                                    </label>
+                                    <label class="flex items-center md:col-span-2">
+                                        <input type="checkbox" id="editDom" class="mr-2" ${establishment.workingDays && establishment.workingDays.includes('Dom') ? 'checked' : ''}> Domingo
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="mb-4">
+                                <label class="block text-sm font-medium mb-2">Horário de Funcionamento</label>
+                                <div class="flex space-x-2">
+                                    <input type="time" id="editOpenTime" value="${establishment.openTime || ''}" class="flex-1 px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                                    <span class="flex items-center">às</span>
+                                    <input type="time" id="editCloseTime" value="${establishment.closeTime || ''}" class="flex-1 px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                                </div>
+                            </div>
+                        </div>
+                        <button type="submit" class="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 transition-colors mt-4">
+                            💾 Salvar Alterações
+                        </button>
+                    </form>
+                </div>
+            `;
+        }
+
+        function showComments() {
+            const establishment = establishments.find(est => est.id === currentUser.establishmentId);
+            if (!establishment) {
+                alert('Estabelecimento não encontrado. Fazendo logout...');
+                logout();
+                return;
+            }
+            
+            const establishmentComments = comments[establishment.id] || [];
+            
+            document.getElementById('collaboratorMainContent').innerHTML = `
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h2 class="text-xl font-bold mb-4">💬 Comentários e Avaliações</h2>
+                    
+                    <!-- Rating Summary -->
+                    <div class="bg-gray-50 rounded-lg p-4 mb-6">
+                        <div class="flex items-center justify-center space-x-6">
+                            <div class="text-center">
+                                <div class="text-4xl font-bold text-blue-600">${establishment.rating}</div>
+                                <div class="star-rating text-xl">${'⭐'.repeat(Math.floor(establishment.rating))}</div>
+                                <p class="text-sm text-gray-600 mt-1">${establishment.totalRatings} avaliações</p>
+                            </div>
+                            <div class="text-center">
+                                <p class="text-lg font-semibold text-gray-800">${establishment.name}</p>
+                                <p class="text-sm text-gray-600 capitalize">${establishment.category}</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Comments List -->
+                    <div class="space-y-4 max-h-96 overflow-y-auto">
+                        ${establishmentComments.length > 0 ? establishmentComments.map(comment => `
+                            <div class="border border-gray-200 rounded-lg p-4">
+                                <div class="flex justify-between items-start mb-3">
+                                    <div>
+                                        <p class="font-medium text-gray-800">${comment.user}</p>
+                                        <div class="star-rating text-lg">${'⭐'.repeat(comment.rating)}</div>
+                                    </div>
+                                    <span class="text-sm text-gray-500">${comment.date}</span>
+                                </div>
+                                <p class="text-gray-700 mb-3">${comment.comment}</p>
+                                
+                                ${comment.replies && comment.replies.length > 0 ? `
+                                    <div class="ml-4 mt-3 p-3 bg-blue-50 rounded-lg border-l-4 border-blue-400">
+                                        ${comment.replies.map(reply => `
+                                            <div class="mb-2">
+                                                <p class="font-medium text-blue-700">${reply.user} (Proprietário)</p>
+                                                <p class="text-gray-700">${reply.text}</p>
+                                                <span class="text-xs text-gray-500">${reply.date}</span>
+                                            </div>
+                                        `).join('')}
+                                    </div>
+                                ` : ''}
+                                
+                                <div class="flex space-x-3 mt-3">
+                                    <button onclick="replyToComment(${comment.id})" class="bg-blue-600 text-white px-3 py-1 rounded text-sm hover:bg-blue-700 transition-colors">
+                                        💬 Responder
+                                    </button>
+                                </div>
+                            </div>
+                        `).join('') : `
+                            <div class="text-center py-12">
+                                <div class="text-6xl mb-4">💬</div>
+                                <p class="text-gray-500 text-lg">Nenhum comentário ainda</p>
+                                <p class="text-gray-400 text-sm mt-2">Quando os romeiros avaliarem seu estabelecimento, os comentários aparecerão aqui.</p>
+                            </div>
+                        `}
+                    </div>
+                </div>
+            `;
+        }
+
+        function goToMainPage() {
+            document.getElementById('collaboratorPanel').classList.add('hidden');
+            updateNavigation();
+        }
+
+        function updateEstablishment(event) {
+            event.preventDefault();
+            
+            try {
+                const establishment = establishments.find(est => est.id === currentUser.establishmentId);
+                if (!establishment) {
+                    alert('❌ Estabelecimento não encontrado. Fazendo logout...');
+                    logout();
+                    return;
+                }
+                
+                // Get form values with better error handling
+                const nameField = document.getElementById('editName');
+                const descriptionField = document.getElementById('editDescription');
+                const addressField = document.getElementById('editAddress');
+                const locationLinkField = document.getElementById('editLocationLink');
+                const phoneField = document.getElementById('editPhone');
+                const openTimeField = document.getElementById('editOpenTime');
+                const closeTimeField = document.getElementById('editCloseTime');
+                
+                if (!nameField || !descriptionField || !addressField || !locationLinkField) {
+                    alert('❌ Erro: Campos do formulário não encontrados. Tente recarregar a página.');
+                    return;
+                }
+                
+                const newName = nameField.value.trim();
+                const newDescription = descriptionField.value.trim();
+                const newAddress = addressField.value.trim();
+                const newLocationLink = locationLinkField.value.trim();
+                const newPhone = phoneField ? phoneField.value.trim() : '';
+                const newOpenTime = openTimeField ? openTimeField.value : '';
+                const newCloseTime = closeTimeField ? closeTimeField.value : '';
+                
+                // Enhanced validation with specific error messages
+                if (!newName) {
+                    alert('❌ O nome do estabelecimento é obrigatório.');
+                    nameField.focus();
+                    return;
+                }
+                
+                if (newName.length < 3) {
+                    alert('❌ O nome do estabelecimento deve ter pelo menos 3 caracteres.');
+                    nameField.focus();
+                    return;
+                }
+                
+                if (!newDescription) {
+                    alert('❌ A descrição do estabelecimento é obrigatória.');
+                    descriptionField.focus();
+                    return;
+                }
+                
+                if (newDescription.length < 10) {
+                    alert('❌ A descrição deve ter pelo menos 10 caracteres.');
+                    descriptionField.focus();
+                    return;
+                }
+                
+                if (!newAddress) {
+                    alert('❌ O endereço é obrigatório.');
+                    addressField.focus();
+                    return;
+                }
+                
+                if (!newLocationLink) {
+                    alert('❌ O link de localização no Google Maps é obrigatório.');
+                    locationLinkField.focus();
+                    return;
+                }
+                
+                // Validate Google Maps URL
+                if (!newLocationLink.includes('maps.google.com') && !newLocationLink.includes('goo.gl/maps') && !newLocationLink.includes('maps.app.goo.gl')) {
+                    alert('❌ Por favor, insira um link válido do Google Maps.\n\nExemplo: https://maps.google.com/?q=...');
+                    locationLinkField.focus();
+                    return;
+                }
+                
+                // Validate phone if provided
+                if (newPhone && newPhone.length > 0) {
+                    const phoneRegex = /^\(\d{2}\)\s?\d{4,5}-?\d{4}$/;
+                    if (!phoneRegex.test(newPhone) && !newPhone.match(/^\d{10,11}$/)) {
+                        alert('❌ Formato de telefone inválido.\n\nUse um destes formatos:\n• (77) 99999-9999\n• (77) 9999-9999\n• 77999999999');
+                        phoneField.focus();
+                        return;
+                    }
+                }
+                
+                // Get selected days
+                const days = [];
+                const dayIds = ['editSeg', 'editTer', 'editQua', 'editQui', 'editSex', 'editSab', 'editDom'];
+                const dayNames = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sab', 'Dom'];
+                
+                dayIds.forEach((dayId, index) => {
+                    const checkbox = document.getElementById(dayId);
+                    if (checkbox && checkbox.checked) {
+                        days.push(dayNames[index]);
+                    }
+                });
+                
+                // Format hours
+                let hoursText = 'Horário não informado';
+                if (days.length > 0 && newOpenTime && newCloseTime) {
+                    const daysText = days.length === 7 ? 'Seg-Dom' : days.join(', ');
+                    hoursText = `${daysText}: ${newOpenTime}-${newCloseTime}`;
+                } else if (days.length > 0) {
+                    const daysText = days.length === 7 ? 'Seg-Dom' : days.join(', ');
+                    hoursText = `${daysText}: Horário a definir`;
+                }
+                
+                // Update establishment
+                establishment.name = newName;
+                establishment.description = newDescription;
+                establishment.address = newAddress;
+                establishment.locationLink = newLocationLink;
+                establishment.phone = newPhone || 'Telefone não informado.';
+                establishment.hours = hoursText;
+                establishment.workingDays = days;
+                establishment.openTime = newOpenTime;
+                establishment.closeTime = newCloseTime;
+                
+                // Save photo if uploaded
+                if (window.tempPhotoData) {
+                    establishment.customPhoto = window.tempPhotoData;
+                    // Also add to photo album if not already there
+                    if (!establishment.photoAlbum) {
+                        establishment.photoAlbum = [];
+                    }
+                    if (!establishment.photoAlbum.includes(window.tempPhotoData)) {
+                        establishment.photoAlbum.unshift(window.tempPhotoData); // Add to beginning
+                    }
+                    window.tempPhotoData = null;
+                }
+                
+                // Save video if uploaded
+                if (window.tempVideoData) {
+                    establishment.customVideo = window.tempVideoData;
+                    window.tempVideoData = null;
+                }
+                
+                // Update all views
+                loadEstablishments();
+                loadSponsoredEstablishments();
+                loadTransportAds();
+                
+                alert('✅ Perfil atualizado com sucesso!\n\nTodas as informações do seu estabelecimento foram salvas.');
+                
+                // Refresh the edit profile view to show updated data
+                showEditProfile();
+                
+            } catch (error) {
+                console.error('Error updating establishment:', error);
+                alert('❌ Erro ao salvar as alterações.\n\nTente novamente ou recarregue a página.');
+            }
+        }
+
+        function replyToComment(commentId) {
+            const replyText = prompt('Digite sua resposta ao comentário:');
+            if (!replyText || !replyText.trim()) {
+                return;
+            }
+            
+            const establishment = establishments.find(est => est.id === currentUser.establishmentId);
+            if (!establishment) {
+                alert('Estabelecimento não encontrado. Fazendo logout...');
+                logout();
+                return;
+            }
+            
+            const establishmentComments = comments[establishment.id] || [];
+            const comment = establishmentComments.find(c => c.id === commentId);
+            
+            if (comment) {
+                if (!comment.replies) {
+                    comment.replies = [];
+                }
+                
+                const reply = {
+                    id: Date.now(),
+                    user: establishment.owner,
+                    text: replyText.trim(),
+                    date: new Date().toLocaleDateString('pt-BR')
+                };
+                
+                comment.replies.push(reply);
+                alert('✅ Resposta enviada com sucesso!');
+                showComments(); // Refresh the comments view
+            } else {
+                alert('❌ Comentário não encontrado.');
+            }
+        }
+
+        // Modal functions
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.add('hidden');
+            document.getElementById(modalId).classList.remove('flex');
+        }
+
+        // Show login or register popup for non-logged users
+        function showLoginOrRegisterPopup() {
+            if (confirm('Você precisa estar logado para avaliar estabelecimentos.\n\nClique em "OK" para fazer login ou "Cancelar" para se cadastrar.')) {
+                showLogin();
+            } else {
+                showRegister('romeiro');
+            }
+        }
+
+        // Close modals when clicking outside
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('modal-backdrop')) {
+                e.target.classList.add('hidden');
+                e.target.classList.remove('flex');
+            }
+        });
+
+        // Photo management functions
+        function previewPhoto(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            
+            // Validate file size (5MB max)
+            if (file.size > 5 * 1024 * 1024) {
+                alert('A imagem deve ter no máximo 5MB.');
+                event.target.value = '';
+                return;
+            }
+            
+            // Validate file type
+            if (!file.type.startsWith('image/')) {
+                alert('Por favor, selecione apenas arquivos de imagem.');
+                event.target.value = '';
+                return;
+            }
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const photoContainer = document.querySelector('#currentPhoto')?.parentElement || document.querySelector('img')?.parentElement;
+                if (photoContainer) {
+                    photoContainer.innerHTML = `<img src="${e.target.result}" alt="Foto do estabelecimento" class="w-24 h-24 object-cover rounded-lg">`;
+                }
+                
+                // Store the image data for saving
+                window.tempPhotoData = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // Video management functions
+        function previewVideo(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            
+            // Validate file size (50MB max)
+            if (file.size > 50 * 1024 * 1024) {
+                alert('O vídeo deve ter no máximo 50MB.');
+                event.target.value = '';
+                return;
+            }
+            
+            // Validate file type
+            if (!file.type.startsWith('video/')) {
+                alert('Por favor, selecione apenas arquivos de vídeo.');
+                event.target.value = '';
+                return;
+            }
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const videoContainer = document.querySelector('video')?.parentElement;
+                if (videoContainer) {
+                    videoContainer.innerHTML = `<video src="${e.target.result}" class="w-24 h-24 object-cover rounded-lg" muted controls></video>`;
+                }
+                
+                // Store the video data for saving
+                window.tempVideoData = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function removeVideo() {
+            const establishment = establishments.find(est => est.id === currentUser.establishmentId);
+            const videoContainer = document.querySelector('video')?.parentElement;
+            
+            if (videoContainer) {
+                videoContainer.innerHTML = `<span class="text-4xl">📹</span>`;
+            }
+            
+            // Clear file input and temp data
+            const editVideoInput = document.getElementById('editVideo');
+            if (editVideoInput) {
+                editVideoInput.value = '';
+            }
+            window.tempVideoData = null;
+            
+            // Remove stored video from establishment
+            if (establishment) {
+                establishment.customVideo = null;
+            }
+            
+            alert('Vídeo removido com sucesso!');
+            showEditProfile(); // Refresh the form
+        }
+
+        // Preview multiple photos for tourist attractions
+        function previewTouristPhotos(inputId, previewId) {
+            const input = document.getElementById(inputId);
+            const preview = document.getElementById(previewId);
+            
+            if (!input || !preview) return;
+            
+            const files = Array.from(input.files);
+            preview.innerHTML = '';
+            
+            if (!window.tempTouristPhotos) {
+                window.tempTouristPhotos = [];
+            }
+            
+            files.forEach((file, index) => {
+                if (file.size > 5 * 1024 * 1024) {
+                    alert(`A imagem ${file.name} deve ter no máximo 5MB.`);
+                    return;
+                }
+                
+                if (!file.type.startsWith('image/')) {
+                    alert(`${file.name} não é um arquivo de imagem válido.`);
+                    return;
+                }
+                
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const photoDiv = document.createElement('div');
+                    photoDiv.className = 'relative';
+                    photoDiv.innerHTML = `
+                        <img src="${e.target.result}" alt="Preview" class="w-full h-20 object-cover rounded">
+                        <button type="button" onclick="removeTempPhoto(${index}, '${previewId}')" class="absolute top-1 right-1 bg-red-500 text-white rounded-full w-5 h-5 text-xs">×</button>
+                    `;
+                    preview.appendChild(photoDiv);
+                    
+                    window.tempTouristPhotos.push(e.target.result);
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function removeTempPhoto(index, previewId) {
+            if (window.tempTouristPhotos) {
+                window.tempTouristPhotos.splice(index, 1);
+            }
+            
+            // Refresh preview
+            const preview = document.getElementById(previewId);
+            if (preview) {
+                preview.innerHTML = '';
+                window.tempTouristPhotos.forEach((photo, i) => {
+                    const photoDiv = document.createElement('div');
+                    photoDiv.className = 'relative';
+                    photoDiv.innerHTML = `
+                        <img src="${photo}" alt="Preview" class="w-full h-20 object-cover rounded">
+                        <button type="button" onclick="removeTempPhoto(${i}, '${previewId}')" class="absolute top-1 right-1 bg-red-500 text-white rounded-full w-5 h-5 text-xs">×</button>
+                    `;
+                    preview.appendChild(photoDiv);
+                });
+            }
+        }
+        
+        function removePhoto() {
+            const establishment = establishments.find(est => est.id === currentUser.establishmentId);
+            const photoContainer = document.querySelector('#currentPhoto')?.parentElement || document.querySelector('img')?.parentElement;
+            
+            if (photoContainer) {
+                photoContainer.innerHTML = `<span class="text-4xl" id="currentPhoto">${getCategoryIcon(establishment.category)}</span>`;
+            }
+            
+            // Clear file input and temp data
+            const editPhotoInput = document.getElementById('editPhoto');
+            if (editPhotoInput) {
+                editPhotoInput.value = '';
+            }
+            window.tempPhotoData = null;
+            
+            // Remove stored photo from establishment
+            if (establishment) {
+                establishment.customPhoto = null;
+                establishment.photoAlbum = establishment.photoAlbum ? establishment.photoAlbum.filter(photo => photo !== establishment.customPhoto) : [];
+            }
+            
+            alert('Foto removida com sucesso!');
+        }
+
+        // User profile functions
+        function showUserProfile() {
+            const modal = document.getElementById('userProfileModal');
+            const content = document.getElementById('userProfileContent');
+            
+            // Get user's evaluations
+            const userEvals = [];
+            Object.keys(comments).forEach(estId => {
+                const userComment = comments[estId].find(c => c.userId === currentUser.email);
+                if (userComment) {
+                    const establishment = establishments.find(est => est.id == estId);
+                    if (establishment) {
+                        userEvals.push({
+                            establishment: establishment,
+                            comment: userComment
+                        });
+                    }
+                }
+            });
+            
+            content.innerHTML = `
+                <h2 class="text-2xl font-bold mb-6 text-center">👤 Meu Perfil</h2>
+                
+                <!-- Profile Photo Section -->
+                <div class="mb-6 text-center">
+                    <div class="w-24 h-24 mx-auto bg-gradient-to-r from-blue-400 to-purple-500 rounded-full flex items-center justify-center mb-4">
+                        ${currentUser.profilePhoto ? 
+                            `<img src="${currentUser.profilePhoto}" alt="Foto de perfil" class="w-24 h-24 object-cover rounded-full">` :
+                            `<span class="text-4xl text-white">👤</span>`
+                        }
+                    </div>
+                    <input type="file" id="profilePhotoInput" accept="image/*" class="hidden" onchange="updateProfilePhoto(event)">
+                    <button onclick="document.getElementById('profilePhotoInput').click()" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 text-sm">
+                        ${currentUser.profilePhoto ? 'Alterar Foto' : 'Adicionar Foto'}
+                    </button>
+                </div>
+                
+                <!-- Profile Info -->
+                <form onsubmit="updateUserProfile(event)" class="mb-6">
+                    <div class="mb-4">
+                        <label class="block text-gray-700 text-sm font-medium mb-2">Nome Completo</label>
+                        <input type="text" id="profileName" value="${currentUser.name}" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-gray-700 text-sm font-medium mb-2">Email</label>
+                        <input type="email" value="${currentUser.email}" disabled class="w-full px-3 py-2 border border-gray-300 rounded-lg bg-gray-100">
+                        <p class="text-xs text-gray-500 mt-1">O email não pode ser alterado</p>
+                    </div>
+                    <div class="flex space-x-3">
+                        <button type="submit" class="flex-1 bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700">
+                            💾 Salvar Perfil
+                        </button>
+                        <button type="button" onclick="showChangePassword()" class="flex-1 bg-gray-600 text-white py-2 rounded-lg hover:bg-gray-700">
+                            🔒 Alterar Senha
+                        </button>
+                    </div>
+                </form>
+                
+                <!-- User Evaluations -->
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">📝 Minhas Avaliações (${userEvals.length})</h3>
+                    <div class="max-h-60 overflow-y-auto space-y-3">
+                        ${userEvals.length > 0 ? userEvals.map(eval => `
+                            <div class="border border-gray-200 rounded-lg p-3">
+                                <div class="flex justify-between items-start mb-2">
+                                    <h4 class="font-medium text-sm">${eval.establishment.name}</h4>
+                                    <div class="star-rating text-sm">${'⭐'.repeat(eval.comment.rating)}</div>
+                                </div>
+                                <p class="text-gray-600 text-sm mb-1">${eval.comment.comment}</p>
+                                <p class="text-gray-400 text-xs">${eval.comment.date}</p>
+                            </div>
+                        `).join('') : `
+                            <div class="text-center py-8">
+                                <div class="text-4xl mb-2">📝</div>
+                                <p class="text-gray-500">Você ainda não fez nenhuma avaliação</p>
+                                <p class="text-gray-400 text-sm mt-1">Explore os estabelecimentos e compartilhe sua experiência!</p>
+                            </div>
+                        `}
+                    </div>
+                </div>
+            `;
+            
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function updateProfilePhoto(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            
+            if (file.size > 5 * 1024 * 1024) {
+                alert('A imagem deve ter no máximo 5MB.');
+                return;
+            }
+            
+            if (!file.type.startsWith('image/')) {
+                alert('Por favor, selecione apenas arquivos de imagem.');
+                return;
+            }
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                currentUser.profilePhoto = e.target.result;
+                showUserProfile(); // Refresh the modal
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function updateUserProfile(event) {
+            event.preventDefault();
+            const newName = document.getElementById('profileName').value.trim();
+            
+            if (!newName) {
+                alert('O nome é obrigatório.');
+                return;
+            }
+            
+            currentUser.name = newName;
+            showConfirmation('Perfil Atualizado!', 'Suas informações pessoais foram salvas com sucesso.', '👤');
+            updateNavigation();
+            closeModal('userProfileModal');
+        }
+
+        function showChangePassword() {
+            closeModal('userProfileModal');
+            document.getElementById('changePasswordModal').classList.remove('hidden');
+            document.getElementById('changePasswordModal').classList.add('flex');
+        }
+
+        function handleChangePassword(event) {
+            event.preventDefault();
+            const currentPassword = document.getElementById('currentPassword').value;
+            const newPassword = document.getElementById('newPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            if (!currentUser) {
+                alert('Você precisa estar logado para alterar a senha.');
+                return;
+            }
+            
+            // Initialize password if not set (for existing users)
+            if (!currentUser.password) {
+                currentUser.password = '123456'; // Default password for existing users
+            }
+            
+            if (currentPassword !== currentUser.password) {
+                alert('Senha atual incorreta.');
+                return;
+            }
+            
+            if (newPassword !== confirmPassword) {
+                alert('As senhas não coincidem.');
+                return;
+            }
+            
+            if (newPassword.length < 6) {
+                alert('A nova senha deve ter pelo menos 6 caracteres.');
+                return;
+            }
+            
+            currentUser.password = newPassword;
+            showConfirmation('Senha Alterada!', 'Sua senha foi atualizada com sucesso.', '🔒');
+            closeModal('changePasswordModal');
+            
+            // Clear form
+            document.getElementById('currentPassword').value = '';
+            document.getElementById('newPassword').value = '';
+            document.getElementById('confirmPassword').value = '';
+        }
+
+        // Admin profile functions
+        function showAdminProfile() {
+            const modal = document.getElementById('userProfileModal');
+            const content = document.getElementById('userProfileContent');
+            
+            content.innerHTML = `
+                <h2 class="text-2xl font-bold mb-6 text-center">👨‍💼 Perfil do Administrador</h2>
+                
+                <!-- Profile Photo Section -->
+                <div class="mb-6 text-center">
+                    <div class="w-24 h-24 mx-auto bg-gradient-to-r from-red-400 to-purple-500 rounded-full flex items-center justify-center mb-4">
+                        ${currentUser.profilePhoto ? 
+                            `<img src="${currentUser.profilePhoto}" alt="Foto de perfil" class="w-24 h-24 object-cover rounded-full">` :
+                            `<span class="text-4xl text-white">👨‍💼</span>`
+                        }
+                    </div>
+                    <input type="file" id="adminProfilePhotoInput" accept="image/*" class="hidden" onchange="updateAdminProfilePhoto(event)">
+                    <button onclick="document.getElementById('adminProfilePhotoInput').click()" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 text-sm">
+                        ${currentUser.profilePhoto ? 'Alterar Foto' : 'Adicionar Foto'}
+                    </button>
+                </div>
+                
+                <!-- Profile Info -->
+                <form onsubmit="updateAdminProfile(event)" class="mb-6">
+                    <div class="mb-4">
+                        <label class="block text-gray-700 text-sm font-medium mb-2">Nome</label>
+                        <input type="text" id="adminProfileName" value="${currentUser.name}" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-gray-700 text-sm font-medium mb-2">Email</label>
+                        <input type="email" value="${currentUser.email}" disabled class="w-full px-3 py-2 border border-gray-300 rounded-lg bg-gray-100">
+                        <p class="text-xs text-gray-500 mt-1">O email não pode ser alterado</p>
+                    </div>
+                    <div class="flex space-x-3">
+                        <button type="submit" class="flex-1 bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700">
+                            💾 Salvar Perfil
+                        </button>
+                        <button type="button" onclick="showChangePassword()" class="flex-1 bg-gray-600 text-white py-2 rounded-lg hover:bg-gray-700">
+                            🔒 Alterar Senha
+                        </button>
+                    </div>
+                </form>
+                
+                <!-- Admin Stats -->
+                <div class="bg-gray-50 rounded-lg p-4">
+                    <h3 class="text-lg font-semibold mb-3">📊 Estatísticas do Sistema</h3>
+                    <div class="grid grid-cols-2 gap-4 text-sm">
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-blue-600">${establishments.length}</div>
+                            <div class="text-gray-600">Estabelecimentos</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-green-600">${Object.values(comments).flat().length}</div>
+                            <div class="text-gray-600">Comentários</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-yellow-600">${establishments.filter(est => est.sponsored).length}</div>
+                            <div class="text-gray-600">Patrocinados</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-purple-600">${establishments.filter(est => est.category === 'turismo').length}</div>
+                            <div class="text-gray-600">Pontos Turísticos</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function updateAdminProfilePhoto(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            
+            if (file.size > 5 * 1024 * 1024) {
+                alert('A imagem deve ter no máximo 5MB.');
+                return;
+            }
+            
+            if (!file.type.startsWith('image/')) {
+                alert('Por favor, selecione apenas arquivos de imagem.');
+                return;
+            }
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                currentUser.profilePhoto = e.target.result;
+                showAdminProfile(); // Refresh the modal
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function updateAdminProfile(event) {
+            event.preventDefault();
+            const newName = document.getElementById('adminProfileName').value.trim();
+            
+            if (!newName) {
+                alert('O nome é obrigatório.');
+                return;
+            }
+            
+            currentUser.name = newName;
+            showConfirmation('Perfil Administrativo Atualizado!', 'Suas informações foram salvas com sucesso.', '👨‍💼');
+            closeModal('userProfileModal');
+        }
+
+        // Collaborator profile functions
+        function showCollaboratorProfile() {
+            const modal = document.getElementById('userProfileModal');
+            const content = document.getElementById('userProfileContent');
+            const establishment = establishments.find(est => est.id === currentUser.establishmentId);
+            
+            if (!establishment) {
+                alert('Estabelecimento não encontrado. Fazendo logout...');
+                logout();
+                return;
+            }
+            
+            content.innerHTML = `
+                <h2 class="text-2xl font-bold mb-6 text-center">🏪 Perfil do Proprietário</h2>
+                
+                <!-- Profile Photo Section -->
+                <div class="mb-6 text-center">
+                    <div class="w-24 h-24 mx-auto bg-gradient-to-r from-green-400 to-blue-500 rounded-full flex items-center justify-center mb-4">
+                        ${currentUser.profilePhoto ? 
+                            `<img src="${currentUser.profilePhoto}" alt="Foto de perfil" class="w-24 h-24 object-cover rounded-full">` :
+                            `<span class="text-4xl text-white">🏪</span>`
+                        }
+                    </div>
+                    <input type="file" id="collabProfilePhotoInput" accept="image/*" class="hidden" onchange="updateCollabProfilePhoto(event)">
+                    <button onclick="document.getElementById('collabProfilePhotoInput').click()" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 text-sm">
+                        ${currentUser.profilePhoto ? 'Alterar Foto' : 'Adicionar Foto'}
+                    </button>
+                </div>
+                
+                <!-- Profile Info -->
+                <form onsubmit="updateCollabProfile(event)" class="mb-6">
+                    <div class="mb-4">
+                        <label class="block text-gray-700 text-sm font-medium mb-2">Nome do Proprietário</label>
+                        <input type="text" id="collabProfileName" value="${currentUser.name}" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-gray-700 text-sm font-medium mb-2">Email</label>
+                        <input type="email" value="${currentUser.email}" disabled class="w-full px-3 py-2 border border-gray-300 rounded-lg bg-gray-100">
+                        <p class="text-xs text-gray-500 mt-1">O email não pode ser alterado</p>
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-gray-700 text-sm font-medium mb-2">Estabelecimento</label>
+                        <input type="text" value="${establishment.name}" disabled class="w-full px-3 py-2 border border-gray-300 rounded-lg bg-gray-100">
+                    </div>
+                    <div class="flex space-x-3">
+                        <button type="submit" class="flex-1 bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700">
+                            💾 Salvar Perfil
+                        </button>
+                        <button type="button" onclick="showChangePassword()" class="flex-1 bg-gray-600 text-white py-2 rounded-lg hover:bg-gray-700">
+                            🔒 Alterar Senha
+                        </button>
+                    </div>
+                </form>
+                
+                <!-- Establishment Stats -->
+                <div class="bg-gray-50 rounded-lg p-4">
+                    <h3 class="text-lg font-semibold mb-3">📊 Estatísticas do Estabelecimento</h3>
+                    <div class="grid grid-cols-2 gap-4 text-sm">
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-blue-600">${establishment.rating}</div>
+                            <div class="text-gray-600">Avaliação Média</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-green-600">${establishment.totalRatings}</div>
+                            <div class="text-gray-600">Total de Avaliações</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-yellow-600">${establishment.sponsored ? 'Sim' : 'Não'}</div>
+                            <div class="text-gray-600">Em Destaque</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-purple-600">${(comments[establishment.id] || []).length}</div>
+                            <div class="text-gray-600">Comentários</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function updateCollabProfilePhoto(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            
+            if (file.size > 5 * 1024 * 1024) {
+                alert('A imagem deve ter no máximo 5MB.');
+                return;
+            }
+            
+            if (!file.type.startsWith('image/')) {
+                alert('Por favor, selecione apenas arquivos de imagem.');
+                return;
+            }
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                currentUser.profilePhoto = e.target.result;
+                showCollaboratorProfile(); // Refresh the modal
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function updateCollabProfile(event) {
+            event.preventDefault();
+            const newName = document.getElementById('collabProfileName').value.trim();
+            
+            if (!newName) {
+                alert('O nome é obrigatório.');
+                return;
+            }
+            
+            currentUser.name = newName;
+            
+            // Update establishment owner name
+            const establishment = establishments.find(est => est.id === currentUser.establishmentId);
+            if (establishment) {
+                establishment.owner = newName;
+            }
+            
+            showConfirmation('Perfil do Proprietário Atualizado!', 'Suas informações foram salvas com sucesso.', '🏪');
+            closeModal('userProfileModal');
+            loadEstablishments();
+            loadSponsoredEstablishments();
+        }
+
+        // Tourist attraction editing functions
+        function editTouristAttraction(id) {
+            const attraction = establishments.find(est => est.id === id);
+            if (!attraction || attraction.category !== 'turismo') return;
+            
+            document.getElementById('editTouristId').value = id;
+            document.getElementById('editTouristName').value = attraction.name;
+            document.getElementById('editTouristDescription').value = attraction.description;
+            document.getElementById('editTouristAddress').value = attraction.address;
+            document.getElementById('editTouristPhone').value = attraction.phone === 'Não informado' ? '' : attraction.phone;
+            document.getElementById('editTouristHours').value = attraction.hours === 'Consultar no local' ? '' : attraction.hours;
+            document.getElementById('editTouristIcon').value = attraction.photos[0];
+            
+            // Show current photos
+            const currentPhotosDiv = document.getElementById('editTouristCurrentPhotos');
+            currentPhotosDiv.innerHTML = '';
+            
+            if (attraction.photoAlbum && attraction.photoAlbum.length > 0) {
+                attraction.photoAlbum.forEach((photo, index) => {
+                    const photoDiv = document.createElement('div');
+                    photoDiv.className = 'relative';
+                    photoDiv.innerHTML = `
+                        <img src="${photo}" alt="Foto atual" class="w-full h-20 object-cover rounded">
+                        <button type="button" onclick="removeCurrentPhoto(${id}, ${index})" class="absolute top-1 right-1 bg-red-500 text-white rounded-full w-5 h-5 text-xs">×</button>
+                    `;
+                    currentPhotosDiv.appendChild(photoDiv);
+                });
+            } else {
+                currentPhotosDiv.innerHTML = '<p class="text-gray-500 text-sm">Nenhuma foto adicionada</p>';
+            }
+            
+            // Clear new photo previews
+            document.getElementById('editTouristPhotoPreview').innerHTML = '';
+            window.tempTouristPhotos = [];
+            
+            document.getElementById('editTouristModal').classList.remove('hidden');
+            document.getElementById('editTouristModal').classList.add('flex');
+        }
+
+        function removeCurrentPhoto(attractionId, photoIndex) {
+            const attraction = establishments.find(est => est.id === attractionId);
+            if (attraction && attraction.photoAlbum) {
+                attraction.photoAlbum.splice(photoIndex, 1);
+                editTouristAttraction(attractionId); // Refresh the modal
+            }
+        }
+
+        function handleEditTouristAttraction(event) {
+            event.preventDefault();
+            
+            const id = parseInt(document.getElementById('editTouristId').value);
+            const name = document.getElementById('editTouristName').value.trim();
+            const description = document.getElementById('editTouristDescription').value.trim();
+            const address = document.getElementById('editTouristAddress').value.trim();
+            const phone = document.getElementById('editTouristPhone').value.trim();
+            const hours = document.getElementById('editTouristHours').value.trim();
+            const icon = document.getElementById('editTouristIcon').value;
+            
+            if (!name || !description || !address) {
+                alert('Por favor, preencha todos os campos obrigatórios.');
+                return;
+            }
+            
+            const attraction = establishments.find(est => est.id === id);
+            if (attraction) {
+                attraction.name = name;
+                attraction.description = description;
+                attraction.address = address;
+                attraction.phone = phone || 'Não informado';
+                attraction.hours = hours || 'Consultar no local';
+                attraction.photos = [icon];
+                
+                // Add new photos to album
+                if (window.tempTouristPhotos && window.tempTouristPhotos.length > 0) {
+                    if (!attraction.photoAlbum) {
+                        attraction.photoAlbum = [];
+                    }
+                    attraction.photoAlbum.push(...window.tempTouristPhotos);
+                }
+                
+                // Update location link
+                const locationQuery = encodeURIComponent(`${name} ${address} Bom Jesus da Lapa BA`);
+                attraction.locationLink = `https://maps.google.com/?q=${locationQuery}`;
+                
+                alert('Ponto turístico atualizado com sucesso!');
+                closeModal('editTouristModal');
+                loadEstablishments();
+                loadSponsoredEstablishments();
+                loadAdminData();
+                
+                // Clear temp photos
+                window.tempTouristPhotos = [];
+            }
+        }
+
+        // Admin reply to comments
+        function adminReplyToComment(establishmentId, commentId) {
+            const replyText = prompt('Digite sua resposta como administrador:');
+            if (!replyText || !replyText.trim()) {
+                return;
+            }
+            
+            const establishmentComments = comments[establishmentId] || [];
+            const comment = establishmentComments.find(c => c.id === commentId);
+            
+            if (comment) {
+                if (!comment.replies) {
+                    comment.replies = [];
+                }
+                
+                const reply = {
+                    id: Date.now(),
+                    user: 'Administrador',
+                    text: replyText.trim(),
+                    date: new Date().toLocaleDateString('pt-BR')
+                };
+                
+                comment.replies.push(reply);
+                alert('✅ Resposta enviada como administrador!');
+                showEstablishmentDetails(establishmentId); // Refresh the modal
+            } else {
+                alert('❌ Comentário não encontrado.');
+            }
+        }
+
+        // Site visual management functions
+        function showEditSiteSettings() {
+            // Load current settings into preview
+            if (siteSettings.logo) {
+                document.getElementById('siteLogoPreview').innerHTML = `<img src="${siteSettings.logo}" alt="Logo do site" class="w-16 h-16 object-cover rounded-full">`;
+            }
+            if (siteSettings.coverImage) {
+                document.getElementById('coverImagePreview').innerHTML = `<img src="${siteSettings.coverImage}" alt="Imagem de capa" class="w-24 h-16 object-cover rounded-lg">`;
+            }
+            
+            document.getElementById('editSiteSettingsModal').classList.remove('hidden');
+            document.getElementById('editSiteSettingsModal').classList.add('flex');
+        }
+
+        function previewSiteLogo() {
+            const input = document.getElementById('siteLogoInput');
+            const preview = document.getElementById('siteLogoPreview');
+            const file = input.files[0];
+            
+            if (!file) return;
+            
+            if (file.size > 2 * 1024 * 1024) {
+                alert('A imagem deve ter no máximo 2MB.');
+                input.value = '';
+                return;
+            }
+            
+            if (!file.type.startsWith('image/')) {
+                alert('Por favor, selecione apenas arquivos de imagem.');
+                input.value = '';
+                return;
+            }
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                preview.innerHTML = `<img src="${e.target.result}" alt="Preview" class="w-16 h-16 object-cover rounded-full">`;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function previewCoverImage() {
+            const input = document.getElementById('coverImageInput');
+            const preview = document.getElementById('coverImagePreview');
+            const file = input.files[0];
+            
+            if (!file) return;
+            
+            if (file.size > 5 * 1024 * 1024) {
+                alert('A imagem deve ter no máximo 5MB.');
+                input.value = '';
+                return;
+            }
+            
+            if (!file.type.startsWith('image/')) {
+                alert('Por favor, selecione apenas arquivos de imagem.');
+                input.value = '';
+                return;
+            }
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                preview.innerHTML = `<img src="${e.target.result}" alt="Preview" class="w-24 h-16 object-cover rounded-lg">`;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function saveSiteLogo() {
+            const input = document.getElementById('siteLogoInput');
+            const file = input.files[0];
+            
+            if (!file) {
+                alert('Por favor, selecione uma imagem primeiro.');
+                return;
+            }
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                siteSettings.logo = e.target.result;
+                updateSiteVisuals();
+                showConfirmation('Logo Salvo!', 'O logo foi atualizado em todo o site com sucesso.', '🎨');
+                input.value = ''; // Clear input
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function saveCoverImage() {
+            const input = document.getElementById('coverImageInput');
+            const file = input.files[0];
+            
+            if (!file) {
+                alert('Por favor, selecione uma imagem primeiro.');
+                return;
+            }
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                siteSettings.coverImage = e.target.result;
+                updateSiteVisuals();
+                showConfirmation('Imagem de Capa Salva!', 'A imagem de capa da tela inicial foi atualizada com sucesso.', '🖼️');
+                input.value = ''; // Clear input
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function updateSiteVisuals() {
+            // Update all logo placeholders on the page
+            const logoElements = document.querySelectorAll('[data-logo="site"]');
+            logoElements.forEach(element => {
+                if (siteSettings.logo) {
+                    element.innerHTML = `<img src="${siteSettings.logo}" alt="Logo" class="w-full h-full object-cover rounded-full">`;
+                }
+            });
+            
+            // Update cover image
+            const coverContainer = document.getElementById('coverImageContainer');
+            if (coverContainer && siteSettings.coverImage) {
+                coverContainer.innerHTML = `<img src="${siteSettings.coverImage}" alt="Imagem de capa" class="w-full h-full object-cover">`;
+            }
+        }
+
+        // Photo modal functions
+        function showPhotoModal(photoSrc) {
+            const modal = document.createElement('div');
+            modal.className = 'fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50';
+            modal.innerHTML = `
+                <div class="relative max-w-4xl max-h-full p-4">
+                    <img src="${photoSrc}" alt="Foto ampliada" class="max-w-full max-h-full object-contain rounded">
+                    <button onclick="this.parentElement.parentElement.remove()" class="absolute top-2 right-2 bg-white text-black rounded-full w-8 h-8 flex items-center justify-center text-xl font-bold hover:bg-gray-200">×</button>
+                </div>
+            `;
+            document.body.appendChild(modal);
+            
+            // Close on click outside
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    modal.remove();
+                }
+            });
+        }
+
+        // Show confirmation modal
+        function showConfirmation(title, message, icon = '✅') {
+            document.getElementById('confirmationIcon').textContent = icon;
+            document.getElementById('confirmationTitle').textContent = title;
+            document.getElementById('confirmationMessage').textContent = message;
+            document.getElementById('confirmationModal').classList.remove('hidden');
+            document.getElementById('confirmationModal').classList.add('flex');
+        }
+
+        // Initialize app when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            initApp();
+            updateSiteVisuals(); // Initialize site visuals on page load
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'96e4d62054c41ab1',t:'MTc1NTA1MjcwOC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
